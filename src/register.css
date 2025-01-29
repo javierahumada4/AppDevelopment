@@ -42,6 +42,7 @@ nav ul li a:hover{
 /* Main Content */
 main {
   margin: 10% auto;
+  margin-top: 3%;
   padding: 2%;
   background-color: rgba(60, 65, 60, 1);
   width: 80%;
