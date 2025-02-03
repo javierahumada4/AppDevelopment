@@ -92,11 +92,10 @@ form {
 }
 
 .form-group input {
-  color: #fff;
+  color: #333;
   background-color: rgba(180, 190, 180, 1);
   padding: 0.5%;
   width: 40%;
-  border: none;
 }
 
 /* Buttons */
