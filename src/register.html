@@ -6,7 +6,7 @@
     <title>Registro usuario</title>
     <link rel="icon" type="image/x-image" href="../Images/favicon.ico">
     <link rel="stylesheet" href="register.css">
-    <script defer src="register.js"></script> <!-- Ponemos el defer para que cargue después del html -->
+    <script defer src="style.js"></script> <!-- Ponemos el defer para que cargue después del html -->
 
 </head>
 <body>
@@ -114,6 +114,12 @@
                     <option value="valencia">Comunidad Valenciana</option>
                     <option value="ceuta">Ceuta</option>
                     <option value="melilla">Melilla</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="city">Ciudad</label>
+                <select id="city" name="city" required>
+                    <option value="">Seleccione su ciudad</option>
                 </select>
             </div>
             <div class="form-group">

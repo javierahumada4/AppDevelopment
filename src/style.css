@@ -165,6 +165,18 @@ select option:checked {
   color: white;
 }
 
+/* Errors */
+.input-error {
+  border: 2px solid red;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+  display: block;
+}
+
 /* Footer */
 footer {
   position: fixed;
