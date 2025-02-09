@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
     // Base de datos ficticia
     const subastas = [
-        { nombre: "Reloj Rolex", precio: "5000 USD" },
-        { nombre: "Pintura de Van Gogh", precio: "20000 USD" },
-        { nombre: "Auto Clásico Ford", precio: "15000 USD" }
+        { nombre: "Reloj Rolex", precio: "5000", imagen: "rolex.jpg", enlace: "bid.html?id=1" },
+        { nombre: "Pintura de Van Gogh", precio: "20000", imagen: "vangogh.jpg", enlace: "bid.html?id=2" },
+        { nombre: "Coche: Ford Clásico", precio: "15000", imagen: "ford.jpg", enlace: "bid.html?id=3" }
     ];
 
     // Cuando pulsamos el botón de buscar nos redirige a la página de search con el query de la búsqueda
@@ -50,7 +50,15 @@ document.addEventListener("DOMContentLoaded", function () {
         resultados.forEach(item => {
             const div = document.createElement("div");
             div.classList.add("item");
-            div.innerHTML = `<h3>${item.nombre}</h3><p>Precio: ${item.precio}</p>`;
+            div.innerHTML = `
+                <a href="${item.enlace}" class="resultado-item">
+                <img src="../Images/${item.imagen}" alt="${item.nombre}">
+                </a>
+                <div class="text">
+                    <h3>${item.nombre}</h3>
+                    <p>Precio: ${item.precio} EUR</p>
+                </div>
+            `;
             contenedor.appendChild(div);
         });
     }  
