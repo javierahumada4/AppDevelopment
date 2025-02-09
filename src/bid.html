@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de búsqueda</title>
+    <link rel="icon" type="image/x-image" href="../Images/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="search.js"></script>
+    <script defer src="bid.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="index.html">Página Principal</a></li>
+            </ul>
+        </nav>
+        <div class="searchbar">
+            <input type="text" id="search" class="search-bar" placeholder="Buscar subastas...">
+            <button onclick="redirigirBusqueda()">Buscar</button>
+        </div>
+    </header>
+    <main>
+        <div class="title">
+            <img src="../Images/logo.gif" alt="Logo">
+            <h1>Inicio</h1>
+        </div>
+        <div class="auction-detail">
+            <h1 id="auction-name"></h1>
+            <p><strong>Precio actual:</strong> <span id="current-price"></span> EUR</p>
+            <img id="auction-image" src="" alt="Imagen de la subasta" />       
+            <form>
+                <div class="form-group">
+                    <label for="bid-amount">Ingresa el importe de tu puja:</label>
+                    <input type="number" id="bid-amount" placeholder="Ingresa tu puja" />
+                </div>
+                <div class="form-group">
+                    <button type="submit">Pujar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <p>© 2025 - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

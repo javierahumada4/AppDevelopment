@@ -266,3 +266,16 @@ footer {
   font-size: 150%;
 }
 
+
+/* Bid details */
+.auction-detail {
+  text-align: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+#auction-image {
+  width: 25%;
+  height: auto;
+  margin-bottom: 2%;
+}

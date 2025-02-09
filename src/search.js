@@ -1,11 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+
     // Base de datos ficticia
     const subastas = [
-        { nombre: "Reloj Rolex", precio: "5000", imagen: "rolex.jpg", enlace: "bid.html?id=1" },
-        { nombre: "Pintura de Van Gogh", precio: "20000", imagen: "vangogh.jpg", enlace: "bid.html?id=2" },
-        { nombre: "Coche: Ford Clásico", precio: "15000", imagen: "ford.jpg", enlace: "bid.html?id=3" }
+        { nombre: "Reloj Rolex", precio: "5000", imagen: "rolex.jpg", id: 1 },
+        { nombre: "Pintura de Van Gogh", precio: "20000", imagen: "vangogh.jpg", id: 2 },
+        { nombre: "Coche: Ford Clásico", precio: "15000", imagen: "ford.jpg", id: 3 }
     ];
-
+    
     // Cuando pulsamos el botón de buscar nos redirige a la página de search con el query de la búsqueda
     window.redirigirBusqueda = function () {
         const query = document.getElementById("search").value;
@@ -16,8 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
     window.buscar = function () {
         // Obtiene la query de la URL de la página
         const params = new URLSearchParams(window.location.search);
-        const query = params.get("query")
-        
+        const query = params.get("query");
+
         // Obtiene los resultados que coinciden con la query (en este caso la contienen)
         const resultados = subastas.filter(item => item.nombre.toLowerCase().includes(query.toLowerCase()));
 
@@ -51,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const div = document.createElement("div");
             div.classList.add("item");
             div.innerHTML = `
-                <a href="${item.enlace}" class="resultado-item">
+                <a href="bid.html?id=${item.id}" class="resultado-item">
                 <img src="../Images/${item.imagen}" alt="${item.nombre}">
                 </a>
                 <div class="text">
@@ -61,5 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
             contenedor.appendChild(div);
         });
-    }  
+    }
+
 });
