@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
             div.classList.add("item");
             div.innerHTML = `
                 <a href="bid.html?id=${item.id}" class="resultado-item">
-                <img src="../Images/${item.imagen}" alt="${item.nombre}">
+                <img src="Images/${item.imagen}" alt="${item.nombre}">
                 </a>
                 <div class="text">
                     <h3>${item.nombre}</h3>
