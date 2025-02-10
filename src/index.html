@@ -6,26 +6,71 @@
     <title>Inicio</title>
     <link rel="icon" type="image/x-image" href="../Images/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
     <script defer src="search.js"></script>
+    <script defer src="carousel.js"></script>                                                                                                                                                           
 </head>
 <body>
     <header>
         <nav>
             <ul>
+                <li class="web-name"><a href="#">J A B I D S</a></li>
                 <li><a href="login.html">Iniciar Sesión</a></li>
                 <li><a href="index.html">Página Principal</a></li>
+                <li>
+                    <div class="searchbar">
+                        <input type="text" id="search" class="search-bar" placeholder="Buscar subastas...">
+                        <button onclick="redirigirBusqueda()">Buscar</button>
+                    </div>
+                </li>
+                <li>
+                    <div class="user">
+                        <img src="../Images/user.png" alt="Usuario">
+                        <p>Usuario</p>
+                        <p class="points">Puntos: 0</p>
+                    </div>
+                </div>
             </ul>
         </nav>
-        <div class="searchbar">
-            <input type="text" id="search" class="search-bar" placeholder="Buscar subastas...">
-            <button onclick="redirigirBusqueda()">Buscar</button>
-        </div>
+
     </header>
+    <div class="sidenav">
+        <div class="element">
+            <img src="../Images/Heart-icon.png" alt="Logo">
+            <a href="#">Favorites</a>
+        </div>
+        <div class="element">
+            <img src="../Images/Recents-icon.png" alt="Logo">
+            <a href="#">Recents</a>
+        </div>
+        <div class="element">
+            <img src="../Images/Checkout-icon.png" alt="Logo">
+            <a href="#">Checkout</a>
+        </div>
+        <div class="element">
+            <img src="../Images/Settings-icon.png" alt="Logo">
+            <a href="#">Settings</a>
+        </div>
+    </div>
     <main>
+        
         <div class="title">
             <img src="../Images/logo.gif" alt="Logo">
             <h1>Inicio</h1>
         </div>
+        <h2 class="carousel-title">Última Oportunidad</h2>
+
+        <div class="carousel">
+            <button id="prevBtn">&#10094;</button>
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                </div>
+            </div>
+            <button id="nextBtn">&#10095;</button>
+        </div>
+           
     </main>
     <footer>
         <p>© 2025 - Todos los derechos reservados</p>

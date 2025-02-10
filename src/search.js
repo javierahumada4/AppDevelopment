@@ -1,11 +1,11 @@
-document.addEventListener("DOMContentLoaded", function () {
+// Base de datos ficticia
+const subastas = [
+    { nombre: "Reloj Rolex", precio: "5000", imagen: "rolex.jpg", id: 1 },
+    { nombre: "Pintura de Van Gogh", precio: "20000", imagen: "vangogh.jpg", id: 2 },
+    { nombre: "Coche: Ford Clásico", precio: "15000", imagen: "ford.jpg", id: 3 }
+];
 
-    // Base de datos ficticia
-    const subastas = [
-        { nombre: "Reloj Rolex", precio: "5000", imagen: "rolex.jpg", id: 1 },
-        { nombre: "Pintura de Van Gogh", precio: "20000", imagen: "vangogh.jpg", id: 2 },
-        { nombre: "Coche: Ford Clásico", precio: "15000", imagen: "ford.jpg", id: 3 }
-    ];
+document.addEventListener("DOMContentLoaded", function () {
     
     // Cuando pulsamos el botón de buscar nos redirige a la página de search con el query de la búsqueda
     window.redirigirBusqueda = function () {

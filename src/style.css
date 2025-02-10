@@ -5,8 +5,27 @@ body {
   font-family: Arial;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: row-reverse
 }
 
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(51, 51, 51, 1);
+  z-index: 1000; /* Ensure it stays above other elements */
+}
+
+main {
+  margin-top: 5%;
+  flex: 1;
+  padding: 2%;
+  background-color: rgba(60, 65, 60, 1);
+  width: 80%;
+  margin-right: 20%;
+}
 /* Header & Navigation */
 header nav {
   position: fixed;
@@ -24,6 +43,7 @@ nav ul {
 }
 
 nav ul li {
+  display: flex;
   border-right: 1px solid rgba(76, 175, 80, 1);
 }
 
@@ -31,7 +51,7 @@ nav ul li a {
   display: block;
   color: white;
   text-align: center;
-  padding: 14px 16px;
+  padding: 20% 2%;
   text-decoration: none;
 }
 
@@ -39,12 +59,36 @@ nav ul li a:hover{
   background-color: #111;
 }
 
+.user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user p{
+  color: rgba(220, 165, 40, 1);
+  font-size: 100%;
+  padding: 2%;
+}
+
+.user img {
+  width: 10%;
+  height: auto;
+  margin-right: 10px;
+}
+
+.web-name{
+  padding: 1%;
+  white-space: nowrap;
+  font-family: 'Alfa Slab One', serif;
+  font-size: 100%;
+}
+
 /* Searchbar */
 .searchbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1%;
   padding: 1%;
 }
 
@@ -55,6 +99,10 @@ nav ul li a:hover{
   border: 1% solid rgba(220, 165, 40, 1);
   background-color: rgba(180, 190, 180, 1);
   color: #333;
+  border-radius: 20px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
 }
 
 .searchbar button {
@@ -64,6 +112,7 @@ nav ul li a:hover{
   color: rgba(220, 165, 40, 1);
   border: none;
   cursor: pointer;
+  border-radius: 20px;
 }
 
 .searchbar button:hover {
@@ -71,13 +120,7 @@ nav ul li a:hover{
 }
 
 /* Main Content */
-main {
-  margin: 10% auto;
-  margin-top: 3%;
-  padding: 2%;
-  background-color: rgba(60, 65, 60, 1);
-  width: 80%;
-}
+
 
 /* Title */
 .title {
@@ -215,7 +258,6 @@ footer {
   width: 100%;
   background-color: rgba(185, 183, 199, 0.6);
   text-align: center;
-  padding: 10px;
 }
 
 /* Search results */
@@ -279,3 +321,147 @@ footer {
   height: auto;
   margin-bottom: 2%;
 }
+
+/* Carousel */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carousel-title {
+  text-align: center;
+  margin-top: 5%;
+}
+
+.carousel-container {
+  background-color: #333;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  white-space: nowrap;
+  scroll-behavior: smooth; /* Smooth scrolling */
+  padding: 10px;
+  width: 80%;
+  border-radius: 10px;
+}
+
+.carousel-container::-webkit-scrollbar {
+  height: 10px;
+}
+.carousel-container::-webkit-scrollbar-track {
+  background: #222;
+  border-radius: 10px;
+}
+
+.carousel-container::-webkit-scrollbar-thumb {
+  background: rgba(220, 165, 40, 1);
+  border-radius: 10px;
+}
+
+.carousel-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.carousel-slide {
+  display: flex; /* Makes images align in a row */
+  flex-wrap: nowrap; /* Prevents wrapping */
+  width: max-content; /* Ensures it expands based on content */
+}
+
+.carousel-item{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  margin-right: 2%;
+}
+
+.image-box {
+  width: 100%;
+  height: 50vh; /* Set a fixed height for images */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.text-container {
+  border-radius: 5px;
+  background-color: rgba(60, 65, 60, 1);
+  text-align: left;
+  color: rgba(220, 165, 40, 1);
+}
+
+.item-name, .item-price, .item-time {
+  padding: 3%;
+  margin: 5px 0; /* Espaciado entre los textos */
+  line-height: 1.4; /* Para que el texto no se amontone */
+  font-size: 1rem; /* Ajustar el tamaño de la fuente */
+}
+
+.item-price{
+  text-align: right;
+}
+
+.carousel button {
+  background-color: rgba(70, 70, 70, 1);
+  color: rgba(220, 165, 40, 1);
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  margin: 5px;
+}
+
+.carousel button:hover {
+  background-color: rgba(90, 90, 90, 1);
+}
+
+/* The sidebar menu */
+.sidenav {
+  height: 88%; /* Full-height: remove this if you want "auto" height */
+  width: 20%; /* Set the width of the sidebar */
+  position: fixed; /* Fixed Sidebar (stay in place on scroll) */
+  top: 8%; /* Stay at the top */
+  right: 0;
+  background-color: #333; /* Black */
+  overflow-x: hidden; /* Disable horizontal scroll */
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.element {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+/* The navigation menu links */
+.sidenav a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+}
+
+.sidenav img {
+  width: 10%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* When you mouse over the navigation links, change their color */
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
