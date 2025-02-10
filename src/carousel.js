@@ -25,9 +25,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         div.innerHTML = `
             <div class="carousel-item mySlides" id=${item.id}>
-                <div class="image-box">
-                    <img src="../Images/${item.imagen}" alt="Imagen ${item.id}">
-                </div>
+                <a href="bid.html?id=${item.id}" class="resultado-item">
+                    <div class="image-box">
+                        <img src="../Images/${item.imagen}" alt="Imagen ${item.id}">
+                    </div>
+                </a>
                 <div class="text-container">
                     <h3 class="item-name">${item.nombre}</h3>
                     <p class="item-time">Tiempo restante: 1 día</p>
