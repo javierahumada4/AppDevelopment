@@ -1,0 +1,166 @@
+
+.topNav {
+    overflow: hidden;
+    background-color: #333;
+    position: fixed;
+    top: 0;
+    width: 100%;
+  }
+
+.headerLink  {
+    float: left;
+    display: block;
+    color: rgb(224, 224, 224);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+.headerLink:hover  {
+  color: rgb(224, 224, 224);
+  background-color: #111;
+}
+
+.logo   {
+  float: left;
+  display: block;
+  color: rgb(224, 224, 224);
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 20px;
+  font-family: 'Alfa Slab One', serif;
+}
+
+.searchBarContainer {
+  float: right;
+  display: flex;
+  margin-right: 2%;
+  margin-top: 0.5%;
+}
+
+.searchButton {
+  float: left;
+  margin-left: 1%;
+  padding: 1.5%;
+  background-color: rgba(70, 70, 70, 1);
+  color: rgba(220, 165, 40, 1);
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.searchBar {
+  float: left;
+  padding: 1.5%;
+  font-size: 100%;
+  background-color: rgba(180, 190, 180, 1);
+  color: #333;
+  border-radius: 20px;
+  margin-top: 0.25%;
+}
+
+.userContainer  {
+  float: right;
+  display: flex;
+  padding: 0.75%;
+}
+
+.userName  {
+  float: right;
+  color: rgba(220, 165, 40, 1);
+  font-size: 100%;
+}
+
+
+/*   
+  .header nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(51, 51, 51, 1);
+  }
+  
+  .nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+  }
+  
+  .nav ul li {
+    flex-grow: 1;
+    display: flex;
+    border-right: 1px solid rgba(76, 175, 80, 1);
+  }
+  
+  .nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 20% 2%;
+    text-decoration: none;
+  }
+  
+  .nav ul li a:hover{
+    background-color: #111;
+  }
+  
+  .user {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .user p{
+    color: rgba(220, 165, 40, 1);
+    font-size: 100%;
+    padding: 2%;
+  }
+  
+  .user img {
+    width: 10%;
+    height: auto;
+    margin-right: 10px;
+  }
+  
+  .web-name{
+    padding: 1%;
+    white-space: nowrap;
+    font-family: 'Alfa Slab One', serif;
+    font-size: 100%;
+  }
+  */
+  
+  /* Searchbar */
+  /* .searchbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1%;
+  }
+  
+  .searchbar input {
+    padding: 1%;
+    width: 75%;
+    font-size: 100%;
+    border: 1% solid rgba(220, 165, 40, 1);
+    background-color: rgba(180, 190, 180, 1);
+    color: #333;
+    border-radius: 20px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+  }
+  
+  .searchbar button {
+    padding: 1%;
+    margin-left: 1%;
+    background-color: rgba(70, 70, 70, 1);
+    color: rgba(220, 165, 40, 1);
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+  }  */

@@ -1,0 +1,82 @@
+.registerContainer {
+    display: flex;
+    justify-content: top;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    background-color: rgba(60, 60, 60, 1);
+    padding-top: 10%;
+}
+
+.registerTitle {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: rgba(220, 165, 40, 1);
+}
+
+.registerForm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 60%;
+    padding: 2%;
+    border-radius: 5px;
+    background-color: #333;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.registerInput {
+    background-color: rgba(180, 190, 180, 1);
+    padding: 1.5%;
+    width: 100%;
+    margin: 2%;
+    height: 100%;
+    border-radius: 20px;
+    font-size: 100%;
+}
+
+.registerLabel {
+    font-size: 200%;
+    color: rgba(220, 165, 40, 1);
+}
+
+.registerText {
+    font-size: 150%;
+    color: rgba(220, 165, 40, 1);
+    margin: 2%;
+}
+
+.registerLink {
+    color: rgb(78, 255, 246);
+    text-decoration: none;
+}
+
+.registerLink:hover {
+    text-decoration: underline;
+}
+
+.registerButtonContainer {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.registerButton {
+    font-size: 150%;
+    background-color: rgba(70, 70, 70, 1);
+    color: rgba(220, 165, 40, 1);
+    margin: 0.5%;
+    margin-top: 2%;
+    margin-bottom: 0%;
+    padding: 1%;
+    width: 49%;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.registerButton:hover {
+    background-color: rgba(90, 90, 90, 1);
+}
+
+  
