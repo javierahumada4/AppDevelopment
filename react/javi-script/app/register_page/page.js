@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useRouter } from 'next/navigation'; 
 import styles from "../register_page/page.module.css";
 
 function validateDNI({formData, setErrors}) 
@@ -84,6 +85,34 @@ function validatePasswordMatch({formData, setErrors})
     }
 }
 
+async function registerBackend({formData, router}) {
+    const response = await fetch('https://das-p2-backend.onrender.com/api/users/register/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            username: formData.username,
+            email: formData.email,
+            password: formData.password,
+            first_name: formData.name,
+            last_name: formData.surname,
+            birth_date: formData.birthdate,
+            locality: formData.community,
+            municipality: formData.city
+        }),
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+        console.log('Usuario registrado:', result);
+        router.push('/main_page');
+    } else {
+        console.error('Error en el registro:', result);
+    }
+}
+
 function Input({name, type, text, placeholder="", formData, setFormData}) {
     return (
     <>
@@ -140,6 +169,8 @@ export default function RegisterCard() {
 
     const [cities, setCities] = useState([]);
 
+    const router = useRouter();
+
     const handleCommunityChange = (e) => {
         const selectedCommunity = e.target.value
         setFormData((prevData) => ({...prevData, community: selectedCommunity}));
@@ -147,7 +178,7 @@ export default function RegisterCard() {
         setCities(selectedCities);
     };
 
-    const validateSubmit = (e) => {
+    const validateSubmit = async (e) => {
         e.preventDefault();
         console.log(formData); 
 
@@ -156,8 +187,8 @@ export default function RegisterCard() {
         let isPasswordValid = validatePassword({formData, setErrors});
         let isPasswordMathValid = validatePasswordMatch({formData, setErrors});
 
-        if (!isPasswordValid || !isPasswordMathValid || !isDNIValid || !isEmailValid) {
-            return;
+        if (isPasswordValid && isPasswordMathValid && isDNIValid && isEmailValid) {
+            await registerBackend({formData, router});
         }
     };
 

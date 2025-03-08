@@ -1,41 +1,70 @@
 "use client";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "../login_page/page.module.css";
-// import handleRedirect from "@/Components/router";
+
+function Input({name, type, text, placeholder="", formData, setFormData}) {
+    return (
+    <>
+        <label htmlFor={name} className={styles.loginLabel}>{text}</label>
+        <input type={type} id={name} name={name} placeholder={placeholder} className={styles.loginInput} required value={formData[name]}
+                onChange={(e) => setFormData((prevData) => ({...prevData,[name]: e.target.value}))}></input>
+    </>
+    )
+}
 
 export default function Main(){
+    const [formData, setFormData] = useState({
+        username: "",
+        password: "",
+    });
+    const [error, setError] = useState("");
     const router = useRouter();
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    function handleRedirect( {target} )
-    {
-        router.push(target);
-    }
+        if (!formData.username || !formData.password) {
+            setError("Ambos campos son requeridos.");
+            return;
+        }
+
+        try {
+            const response = await fetch("https://das-p2-backend.onrender.com/api/users/login/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username: formData.username,
+                    password: formData.password,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                console.log("Inicio de sesión exitoso:", result);
+                router.push("/main_page");
+            } else {
+                setError(result.message || "Hubo un error en el inicio de sesión.");
+            }
+        } catch (error) {
+            setError("Hubo un error con la solicitud. Intenta nuevamente.");
+        }
+    };
+
     return (
         <main className={styles.loginMain}>
             <div className={styles.loginContainer}>
                 <h1 className={styles.loginTitle}>Iniciar Sesión</h1>
-                <form className={styles.loginForm}>
-                    <label htmlFor="username" className={styles.loginLabel}>Nombre de Usuario</label>
-                    <input type="text" 
-                        id="username" 
-                        className={styles.loginInput}
-                        placeholder="Escriba su nombre de usuario"
-                        required
-                        ></input>
-                    <label htmlFor="password" className={styles.loginLabel}>Contraseña</label>
-                    <input type="password" 
-                        id="password" 
-                        className={styles.loginInput}
-                        placeholder="Ingrese su contraseña"
-                        required
-                        ></input>
-                    <div className={styles.loginButtonContainer}>
-                        <button className={styles.loginButton}>Iniciar Sesión</button>
-                        <button className={styles.loginButton}>Volver a Inicio</button>
-                    </div>
-                </form>
-                <p className={styles.loginText}>¿No tienes cuenta?</p> <p className={styles.loginLink} onClick={() => handleRedirect({target: "/register_page"})}>Regístrate</p>
+                <form className={styles.loginForm} onSubmit={handleSubmit}>
+                    <Input name="username" type="text" text="Nombre de Usuario" placeholder="Escriba su nombre de usuario" formData={formData} setFormData={setFormData}/>
+                    <Input name="password" type="password" text="Contraseña" placeholder="Ingrese su contraseña" formData={formData} setFormData={setFormData}/>
+                    <button className={styles.loginButton}>Iniciar Sesión</button>
+                </form>     
+                <p className={styles.loginText}>¿No tienes cuenta?</p> 
+                <p className={styles.loginLink} onClick={() => router.push("/register_page")}>Regístrate</p>
             </div>
         </main>
     )

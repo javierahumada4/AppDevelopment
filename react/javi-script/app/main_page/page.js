@@ -1,16 +1,6 @@
 import styles from "../main_page/page.module.css";
 
-import RootLayout from "../layout";
-
-export default function Home() {
-  return (
-    <RootLayout>
-      <Main/>
-    </RootLayout>
-  );
-}
-
-function Main(){
+export default function Main(){
     return (
         <>
         <SideBar/>
