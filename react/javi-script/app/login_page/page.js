@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 import styles from "../login_page/page.module.css";
 
 function Input({name, type, text, placeholder="", formData, setFormData}) {
@@ -45,9 +46,10 @@ export default function Main(){
 
             if (response.ok) {
                 console.log("Inicio de sesión exitoso:", result);
+                Cookies.set("token", result.token, { expires: 7 });
                 router.push("/main_page");
             } else {
-                setError(result.message || "Hubo un error en el inicio de sesión.");
+                setError(result.message || "Usuario o Contraseña incorrecto.");
             }
         } catch (error) {
             setError("Hubo un error con la solicitud. Intenta nuevamente.");
@@ -62,6 +64,7 @@ export default function Main(){
                     <Input name="username" type="text" text="Nombre de Usuario" placeholder="Escriba su nombre de usuario" formData={formData} setFormData={setFormData}/>
                     <Input name="password" type="password" text="Contraseña" placeholder="Ingrese su contraseña" formData={formData} setFormData={setFormData}/>
                     <button className={styles.loginButton}>Iniciar Sesión</button>
+                    {error && <p className={styles.errors}>{error}</p>} 
                 </form>     
                 <p className={styles.loginText}>¿No tienes cuenta?</p> 
                 <p className={styles.loginLink} onClick={() => router.push("/register_page")}>Regístrate</p>

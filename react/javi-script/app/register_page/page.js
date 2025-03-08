@@ -107,7 +107,7 @@ async function registerBackend({formData, router}) {
 
     if (response.ok) {
         console.log('Usuario registrado:', result);
-        router.push('/main_page');
+        router.push('/login_page');
     } else {
         console.error('Error en el registro:', result);
     }
