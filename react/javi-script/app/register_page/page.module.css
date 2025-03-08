@@ -45,6 +45,7 @@
     font-size: 150%;
     color: rgba(220, 165, 40, 1);
     margin: 2%;
+    margin-bottom: 5%;
     align-self: center;
 }
 
@@ -84,4 +85,8 @@
 .registerSelect:hover {
     background-color: rgba(160, 170, 160, 1);
 }
-  
+
+.errors {
+    margin-top: 2%;
+    color: red;
+}
