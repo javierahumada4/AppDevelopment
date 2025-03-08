@@ -1,18 +1,43 @@
+"use client";
+
 import styles from "../Components/header.module.css"; 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
+import Router from "@/Components/router";
 
 function SearchBar() {
+   const [searchQuery, setSearchQuery] = useState("");
+
+    const handleSearch = (event) => {
+      setSearchQuery(event.target.value);
+    };
+
+    const handleSubmit = (event) => {
+      event.preventDefault();
+      // Redirect to the result page with the search query
+        Router({ target: `/result_page?query=${encodeURIComponent(searchQuery)}` });
+    }
+
     return (
-      <div className={styles.searchBarContainer}>
+      <form className={styles.searchBarContainer} onSubmit={handleSubmit}>
         <input
           type="text"
           id="search"
           className={styles.searchBar}
           placeholder="Buscar subastas..."
+          value={searchQuery}
+          onChange={handleSearch}
+          onKeyDown={(event => {
+            if (event.key === "Enter") {
+              handleSubmit(event);
+            }
+          })}
+          onSubmit={handleSubmit}
+
         />
-        <button className={styles.searchButton}>Buscar</button>
-      </div>
+        <button type="submit" className={styles.searchButton}>Buscar</button>
+      </form>
     );
   }
 
