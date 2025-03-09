@@ -34,7 +34,7 @@ function DualRangeSlider({ min, max, onChange }) {
   // This is called whenever the min or max value changes
   // and updates the parent component with the new range
   useEffect(() => {
-    onChange({ min: minVal, max: maxVal });
+    onChange([minVal, maxVal+5]);
   }
   , [minVal, maxVal, onChange]);
 
@@ -233,6 +233,7 @@ function Product({ product }) {
       <h2>{product.title}</h2>
       <p>{product.description}</p>
       <p>Price: ${product.price}</p>
+      <button onClick={()=>{router}}>Go to Details</button>
     </li>
   );
 }
