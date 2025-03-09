@@ -1,17 +1,22 @@
 // Page for the query results from the search bar
+"use client";
 
 import React from "react";
-import RootLayout from "../layout";
 import Products from "@/Components/products";
+import { useSearchParams } from "next/navigation";
+import styles from "./page.module.css";
+import Cookies from "js-cookie";                                        
 
-export default function ResultPage({ searchParams }) {
+export default function ResultPage() {
     // Get the search query from the URL
-    const searchQuery = searchParams.query || "";
+    const searchParams = new useSearchParams();
+    // Get the search query from the URL
+    const searchQuery = searchParams.get("query") || "";
 
     return (
-        <RootLayout>
-            <h1>Search Results</h1>
+        <main className={styles.resultMain}>
+            <h1>Search Results for "{searchQuery}"</h1>
             <Products searchQuery={searchQuery} />
-        </RootLayout>
+        </main>
     );
 }
