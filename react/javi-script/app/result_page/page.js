@@ -9,7 +9,7 @@ import Cookies from "js-cookie";
 
 export default function ResultPage() {
     // Get the search query from the URL
-    const searchParams = new useSearchParams();
+    const searchParams = useSearchParams();
     // Get the search query from the URL
     const searchQuery = searchParams.get("query") || "";
 
