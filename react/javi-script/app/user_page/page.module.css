@@ -2,7 +2,7 @@
     display: flex;
     justify-content: top;
     align-items: center;
-    height: 100vh;
+    height: 100%;
     flex-direction: column;
     background-color: rgba(60, 60, 60, 1);
     padding-top: 10%;
@@ -20,16 +20,40 @@
     margin: 2%;
     margin-bottom: 0.5%;
     align-self:center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 60%;
+    padding: 2%;
+    border-radius: 5px;
+    background-color: #333;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.logoutButton {
+.profileInput{
+    background-color: rgba(180, 190, 180, 1);
+    padding: 1.5%;
+    width: 100%;
+    margin: 2%;
+    height: 100%;
+    border-radius: 20px;
+    font-size: 100%;
+    color: #333;
+}
+
+.buttonContainer {
+    display: flex;
+    width: 100%;
+}
+
+.logoutButton, .editButton {
     font-size: 100%;
     background-color: rgba(70, 70, 70, 1);
     color: rgba(220, 165, 40, 1);
-    margin-top: 5%;
+    margin: 5%;
     padding: 1%;
-    width: 50%;
-    height: 25%;
+    width: 100%;
+    height: 100%;
     border: none;
     cursor: pointer;
 }
@@ -38,9 +62,5 @@
     background-color: rgba(90, 90, 90, 1);
 }
 
-.errorText {
-    margin-top: 2%;
-    color: red;
-    align-self: center;
-}
-  
+
+

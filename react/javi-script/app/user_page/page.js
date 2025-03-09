@@ -4,11 +4,22 @@ import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import styles from "../user_page/page.module.css";
 
+function Field({name, type, text, value, onChange, disabled}) {
+    return (
+        <>
+            <label htmlFor={name}>{text}</label>
+            <input type={type} name={name} value={value} className={styles.profileInput} onChange={onChange} disabled={disabled} />
+        </>
+    )
+}
+
 export default function User() {
 
     const token = Cookies.get("token");
     const router = useRouter();
+
     const [user, setUser] = useState(null);
+    const [isEditing, setIsEditing] = useState(false);
 
     useEffect(() => {
         if (!token) {
@@ -49,6 +60,35 @@ export default function User() {
         router.push("/main_page");
     };
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setUser({ ...user, [name]: value });
+    };
+
+    const handleUpdate = async () => {
+        console.log('Usuario a guardar:', user);
+        try {
+            // const response = await fetch("https://das-p2-backend.onrender.com/api/users/profile", {
+            //     method: "PUT",
+            //     headers: {
+            //         "Authorization": `Bearer ${token}`,
+            //         "Content-Type": "application/json",
+            //     },
+            //     body: JSON.stringify(user),
+            // });
+
+            // if (!response.ok) {
+            //     throw new Error("Error al actualizar el perfil");
+            // }
+
+            // const updatedUser = await response.json();
+            // setUser(updatedUser);
+            setIsEditing(false);
+        } catch (error) {
+            console.error("Error actualizando los datos del usuario:", error);
+        }
+    };
+
     if (!user) {
         return null;
     }
@@ -59,14 +99,22 @@ export default function User() {
                 <h1 className={styles.profileTitle}>Perfil de Usuario</h1>
                 {user ? (
                     <div className={styles.profileInfo}>
-                        <p><strong>Nombre:</strong> {user.first_name}</p>
-                        <p><strong>Apellidos:</strong> {user.last_name}</p>
-                        <p><strong>Nombre de Usuario:</strong> {user.username}</p>
-                        <p><strong>Email:</strong> {user.email}</p>
-                        <p><strong>Fecha de Nacimiento:</strong> {user.birth_date}</p>
-                        <p><strong>Ciudad:</strong> {user.municipality}</p>
-                        <p><strong>Dirección:</strong> {user.locality}</p>
-                        <button className={styles.logoutButton} onClick={handleLogout}>Cerrar Sesión</button>
+                        <Field name="first_name" type="text" text="Nombre:" value={user.first_name} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="last_name" type="text" text="Apellidos:" value={user.last_name} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="username" type="text" text="Nombre de Usuario:" value={user.username} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="email" type="email" text="Email:" value={user.email} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="birth_date" type="date" text="Fecha de Nacimiento:" value={user.birth_date} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="municipality" type="text" text="Nombre:" value={user.municipality} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="locality" type="text" text="Nombre:" value={user.locality} onChange={handleChange} disabled={!isEditing}/>
+
+                        <div className={styles.buttonContainer}>
+                            {isEditing ? (
+                                    <button className={styles.editButton} onClick={handleUpdate}>Guardar</button>
+                                ) : (
+                                    <button className={styles.editButton} onClick={() => setIsEditing(true)}>Editar</button>
+                                )}
+                            <button className={styles.logoutButton} onClick={handleLogout}>Cerrar Sesión</button>
+                        </div>
                     </div>
                 ) : (
                     <p className={styles.errorText}>No se encontraron datos de usuario.</p>
