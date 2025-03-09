@@ -16,7 +16,9 @@ export default function ResultPage() {
     return (
         <main className={styles.resultMain}>
             <h1>Search Results for "{searchQuery}"</h1>
-            <Products searchQuery={searchQuery} />
+            <Suspense fallback={<div>Loading...</div>}>
+                <Products searchQuery={searchQuery} />
+            </Suspense>
         </main>
     );
 }
