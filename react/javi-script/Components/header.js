@@ -3,8 +3,9 @@
 import styles from "../Components/header.module.css"; 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import handleRedirect from "@/Components/router";
+import Cookies from "js-cookie";
 
 function SearchBar() {
    const [searchQuery, setSearchQuery] = useState("");
@@ -42,31 +43,71 @@ function SearchBar() {
     );
   }
 
-function User() {
-    return (
-      <div className={styles.userContainer}>
-        <Image
-          src="/Images/user.png"
-          alt="User"
-          width={30}
-          height={30}
-          ></Image>
-        <p className={styles.userName}>Usuario</p>
-      </div>
-    );
-  }
+function User({token}) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+        console.log("Token almacenado:", Cookies.get("token"));
+        try {
+            const response = await fetch("https://das-p2-backend.onrender.com/api/users/profile", {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            const userData = await response.json();
+            console.log("Datos de usuario:", userData);
+            setUser(userData);
+        } catch (error) {
+            console.error("Error obteniendo los datos del usuario:", error);
+        }
+    }
+
+    getUser();
+  }, [token]);
+
+  return (
+    <div className={styles.userContainer}>
+      <Image
+        src="/Images/user.png"
+        alt="User"
+        width={30}
+        height={30}
+        ></Image>
+      <Link href="/user_page">
+        <p className={styles.userName}>{user ? user.username : "Usuario"}</p>
+      </Link>
+    </div>
+  );
+}
 
 function TopNav() {
+  const [token, setToken] = useState(Cookies.get("token"));
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setToken(Cookies.get("token"));
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+  }, []);
+
     return (
       <nav className={styles.topNav}>
           <p className={styles.logo}>J A B I D S</p>
           <Link href="/main_page">
             <p className={styles.headerLink}>Home</p>
           </Link>
+          {!token ? (
           <Link href="/login_page">
             <p className={styles.headerLink}>Iniciar Sesión</p>
           </Link>
-          <User />
+          ) : (
+          <User token={token}/>
+          )}
 
           <SearchBar />
       </nav>

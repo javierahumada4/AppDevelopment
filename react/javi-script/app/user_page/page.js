@@ -57,7 +57,7 @@ export default function User() {
 
     const handleLogout = () => {
         Cookies.remove("token");
-        router.push("/main_page");
+        window.location.href = "/main_page"; 
     };
 
     const handleChange = (e) => {
@@ -104,8 +104,8 @@ export default function User() {
                         <Field name="username" type="text" text="Nombre de Usuario:" value={user.username} onChange={handleChange} disabled={!isEditing}/>
                         <Field name="email" type="email" text="Email:" value={user.email} onChange={handleChange} disabled={!isEditing}/>
                         <Field name="birth_date" type="date" text="Fecha de Nacimiento:" value={user.birth_date} onChange={handleChange} disabled={!isEditing}/>
-                        <Field name="municipality" type="text" text="Nombre:" value={user.municipality} onChange={handleChange} disabled={!isEditing}/>
-                        <Field name="locality" type="text" text="Nombre:" value={user.locality} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="municipality" type="text" text="Ciudad:" value={user.municipality} onChange={handleChange} disabled={!isEditing}/>
+                        <Field name="locality" type="text" text="Dirección:" value={user.locality} onChange={handleChange} disabled={!isEditing}/>
 
                         <div className={styles.buttonContainer}>
                             {isEditing ? (
