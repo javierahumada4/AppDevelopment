@@ -19,20 +19,20 @@ function Carousel() {
 
 function SideBar() {
     return(
-      <div class="sidenav">
-        <div class="element">
+      <div className="sidenav">
+        <div className="element">
             {/* <img src="Images/Heart-icon.png" alt="Logo"> */}
             <a href="#">Favorites</a>
         </div>
-        <div class="element">
+        <div className="element">
             {/* <img src="Images/Recents-icon.png" alt="Logo"> */}
             <a href="#">Recents</a>
         </div>
-        <div class="element">
+        <div className="element">
             {/* <img src="Images/Checkout-icon.png" alt="Logo"> */}
             <a href="#">Checkout</a>
         </div>
-        <div class="element">
+        <div className="element">
             {/* <img src="Images/Settings-icon.png" alt="Logo"> */}
             <a href="#">Settings</a>
         </div>

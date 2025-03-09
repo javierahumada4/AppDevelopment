@@ -1,9 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
 
-export default function handleRedirect( {target} )
+export default function handleRedirect( )
 {
     const router = useRouter();
 
-    router.push(target);
+    return (target) => {
+        router.push(target);
+    }
 }

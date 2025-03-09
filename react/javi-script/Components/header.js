@@ -4,10 +4,11 @@ import styles from "../Components/header.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import Router from "@/Components/router";
+import handleRedirect from "@/Components/router";
 
 function SearchBar() {
    const [searchQuery, setSearchQuery] = useState("");
+   const redirect = handleRedirect();
 
     const handleSearch = (event) => {
       setSearchQuery(event.target.value);
@@ -16,7 +17,7 @@ function SearchBar() {
     const handleSubmit = (event) => {
       event.preventDefault();
       // Redirect to the result page with the search query
-        Router({ target: `/result_page?query=${encodeURIComponent(searchQuery)}` });
+        redirect(`/result_page?query=${encodeURIComponent(searchQuery)}` );
     }
 
     return (
