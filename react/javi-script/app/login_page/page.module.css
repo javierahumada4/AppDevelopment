@@ -33,6 +33,7 @@
     height: 100%;
     border-radius: 20px;
     font-size: 100%;
+    color: #333;
 }
 
 .loginLabel {
@@ -44,22 +45,21 @@
     font-size: 150%;
     color: rgba(220, 165, 40, 1);
     margin: 2%;
+    margin-bottom: 0.5%;
+    align-self:center;
 }
 
 .loginLink {
     color: rgb(78, 255, 246);
     text-decoration: none;
+    font-size:150%;
+    align-self: center;
 }
 
 .loginLink:hover {
     text-decoration: underline;
 }
 
-.loginButtonContainer {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
 
 .loginButton {
     font-size: 150%;
@@ -73,10 +73,16 @@
     height: 100%;
     border: none;
     cursor: pointer;
+    align-self: center;
 }
 
 .loginButton:hover {
     background-color: rgba(90, 90, 90, 1);
 }
 
+.errors {
+    margin-top: 2%;
+    color: red;
+    align-self: center;
+}
   
