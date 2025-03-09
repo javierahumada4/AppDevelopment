@@ -1,7 +1,7 @@
 // Page for the query results from the search bar
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Products from "@/Components/products";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
