@@ -1,0 +1,27 @@
+.filterContainer {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+}
+.filterForm {
+    display: flex;
+    flex-direction: row;
+}
+.formGroup {
+    margin-right: 15%;
+}
+
+.productItem {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.productImage {
+    width: 10%;
+    height: auto;
+    border-radius: 5px;
+}

@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import styles from "../Components/products.module.css";
 import style_slider from "@/Components/slider.module.css";
+import handleRedirect from "@/Components/router";
 
 // Custom dual-range slider component
 function DualRangeSlider({ min, max, onChange }) {
@@ -84,9 +85,9 @@ export default function Products({ searchQuery }) {
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
   // sliderMax is determined dynamically (defaulting to 500 until products are fetched)
-  const [sliderMax, setSliderMax] = useState(500);
+  const [sliderMax, setSliderMax] = useState(15000);
   // priceRange uses sliderMax as its upper bound if "unlimited" is desired
-  const [priceRange, setPriceRange] = useState([0, 500]);
+  const [priceRange, setPriceRange] = useState([0, 50000]);
 
   // Fetch products when filters change
   useEffect(() => {
@@ -153,7 +154,6 @@ export default function Products({ searchQuery }) {
 
   return (
     <div>
-      <h1>Products for "{searchQuery}"</h1>
       <SearchFilters
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
@@ -183,34 +183,38 @@ function SearchFilters({
   }, []);
 
   return (
-    <div>
+    <div className={styles.filterContainer}>
       <h2>Filters</h2>
-      <form>
+      <form className={styles.filterForm}>
         {/* Price Range Slider */}
-        <label>
-          Price Range: ${priceRange[0]} - ${priceRange[1]}
-        </label>
-        <DualRangeSlider
-          min={0}
-          max={sliderMax}
-          value={priceRange}
-          onChange={setPriceRange}
-        />
+        <div className={styles.formGroup}>
+          <label>
+            Price Range: ${priceRange[0]} - ${priceRange[1]}
+          </label>
+          <DualRangeSlider
+            min={0}
+            max={sliderMax}
+            value={priceRange}
+            onChange={setPriceRange}
+          />
+        </div>
 
         {/* Category Dropdown */}
-        <label htmlFor="category">Category:</label>
-        <select
-          id="category"
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          value={selectedCategory}
-        >
-          <option value="">Select Category</option>
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
+        <div className={styles.formGroup}>
+          <label htmlFor="category">Category:</label>
+          <select
+            id="category"
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            value={selectedCategory}
+          >
+            <option value="">Select Category</option>
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </div>
       </form>
     </div>
   );
@@ -227,13 +231,19 @@ function ProductList({ products }) {
 }
 
 function Product({ product }) {
+  const redirect = handleRedirect();
+  const handleClick = (e) => {
+    e.preventDefault();
+    redirect(`/detalle/${product.id}`);
+  };
+
   return (
-    <li>
-      <img src={product.thumbnail} alt={product.title} />
+    <li className={styles.productItem}>
+      <img src={product.thumbnail} alt={product.title} className={styles.productImage} />
       <h2>{product.title}</h2>
       <p>{product.description}</p>
       <p>Price: ${product.price}</p>
-      <button onClick={()=>{router}}>Go to Details</button>
+      <button onClick={handleClick}>View Details</button>
     </li>
   );
 }

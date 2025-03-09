@@ -4,6 +4,8 @@
 import React from "react";
 import Products from "@/Components/products";
 import { useSearchParams } from "next/navigation";
+import styles from "./page.module.css";
+import Cookies from "js-cookie";                                        
 
 export default function ResultPage() {
     // Get the search query from the URL
@@ -12,9 +14,9 @@ export default function ResultPage() {
     const searchQuery = searchParams.get("query") || "";
 
     return (
-        <>
+        <main className={styles.resultMain}>
             <h1>Search Results for "{searchQuery}"</h1>
             <Products searchQuery={searchQuery} />
-        </>
+        </main>
     );
 }
