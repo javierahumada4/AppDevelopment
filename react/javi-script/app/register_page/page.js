@@ -98,7 +98,7 @@ async function registerBackend({formData, router}) {
             first_name: formData.name,
             last_name: formData.surname,
             birth_date: formData.birthdate,
-            locality: formData.community,
+            locality: formData.address,
             municipality: formData.city
         }),
     });

@@ -46,8 +46,9 @@ export default function Main(){
 
             if (response.ok) {
                 console.log("Inicio de sesión exitoso:", result);
-                Cookies.set("token", result.token, { expires: 7 });
-                router.push("/main_page");
+                Cookies.set("token", result.access, { expires: 7 });
+                 console.log("Token almacenado:", result.access);
+                router.push("/user_page");
             } else {
                 setError(result.message || "Usuario o Contraseña incorrecto.");
             }

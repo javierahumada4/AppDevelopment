@@ -1,0 +1,46 @@
+.profileContainer {
+    display: flex;
+    justify-content: top;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    background-color: rgba(60, 60, 60, 1);
+    padding-top: 10%;
+}
+
+.profileTitle {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: rgba(220, 165, 40, 1);
+}
+
+.profileInfo {
+    font-size: 150%;
+    color: rgba(220, 165, 40, 1);
+    margin: 2%;
+    margin-bottom: 0.5%;
+    align-self:center;
+}
+
+.logoutButton {
+    font-size: 100%;
+    background-color: rgba(70, 70, 70, 1);
+    color: rgba(220, 165, 40, 1);
+    margin-top: 5%;
+    padding: 1%;
+    width: 50%;
+    height: 25%;
+    border: none;
+    cursor: pointer;
+}
+
+.logoutButton:hover {
+    background-color: rgba(90, 90, 90, 1);
+}
+
+.errorText {
+    margin-top: 2%;
+    color: red;
+    align-self: center;
+}
+  
