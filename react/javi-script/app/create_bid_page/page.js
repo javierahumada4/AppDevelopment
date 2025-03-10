@@ -13,7 +13,7 @@ function Field({name, type, text, value, onChange, disabled}) {
     )
 }
 
-export default function User() {
+export default function Bid() {
 
     const token = Cookies.get("token");
     const router = useRouter();
@@ -80,12 +80,11 @@ export default function User() {
                 <h1 className={styles.profileTitle}>Perfil de Usuario</h1>
 
                 <div className={styles.profileInfo}>
-                    <Field name="title" type="text" text="Título:" value={bid.first_name} onChange={handleChange} disabled={!isEditing}/>
-                    <Field name="description" type="text" text="Descripción:" value={bid.last_name} onChange={handleChange} disabled={!isEditing}/>
-                    <Field name="limit_date" type="date" text="Fecha Límite:" value={bid.username} onChange={handleChange} disabled={!isEditing}/>
-                    <Field name="initial_price" type="number" text="Precio de subasta inicial:" value={bid.birth_date} onChange={handleChange} disabled={!isEditing}/>
-                    <Field name="instant_price" type="number" text="Precio de compra inmediata:" value={bid.municipality} onChange={handleChange} disabled={!isEditing}/>
-                    <Field name="category" type="text" text="Dirección:" value={bid.locality} onChange={handleChange} disabled={!isEditing}/>
+                    <Field name="title" type="text" text="Título:" value={bid.title} onChange={handleChange} disabled={!isEditing}/>
+                    <Field name="description" type="text" text="Descripción:" value={bid.description} onChange={handleChange} disabled={!isEditing}/>
+                    <Field name="limit_date" type="date" text="Fecha Límite:" value={bid.limit_date} onChange={handleChange} disabled={!isEditing}/>
+                    <Field name="initial_price" type="number" text="Precio de subasta inicial:" value={bid.initial_price} onChange={handleChange} disabled={!isEditing}/>
+                    <Field name="instant_price" type="number" text="Precio de compra inmediata:" value={bid.instant_price} onChange={handleChange} disabled={!isEditing}/>
 
                     <div className={styles.formGroup}>
                         <label htmlFor="category">Categoría:</label>
@@ -110,7 +109,7 @@ export default function User() {
                                     <button className={styles.editButton} onClick={() => setIsEditing(true)}>Editar</button>
                                     {exists ? (
                                             <div className = {styles.buttonContainer}>
-                                                <button className={styles.editButton} onClick={handleUpdate}>Guardar Cambios</button>
+                                                <button className={styles.editButton} onClick={handleUpdate}>Salir y Guardar Cambios</button>
                                                 <button className={styles.editButton} onClick={handleUpdate}>Salir Sin Guardar Cambios</button>
                                                 <button className={styles.editButton} onClick={handleUpdate}>Borrar Subasta</button>
                                             </div>
