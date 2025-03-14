@@ -11,7 +11,7 @@ function ResultContent() {
 
   return (
     <>
-      <h1>Search Results for "{searchQuery}"</h1>
+      <h1 className={styles.title}>Search Results for: {searchQuery ? searchQuery : 'All'}</h1>
       <Products searchQuery={searchQuery} />
     </>
   );
