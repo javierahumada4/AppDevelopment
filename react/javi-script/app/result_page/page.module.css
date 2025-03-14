@@ -1,6 +1,15 @@
 .resultMain {
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    margin-top: 2.5%;
+    align-items: center;
+    background-color: rgba(60, 60, 60, 1);
+    min-height: 100vh;
+    padding: 5%;
+}
+
+.title {
+    font-size: 2rem;
+    color: rgba(220, 165, 40, 1);
+    margin-bottom: 20px;
+    align-self: flex-start;
 }

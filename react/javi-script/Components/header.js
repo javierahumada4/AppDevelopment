@@ -98,7 +98,7 @@ function TopNav() {
     return (
       <nav className={styles.topNav}>
           <p className={styles.logo}>J A B I D S</p>
-          <Link href="/main_page">
+          <Link href="/">
             <p className={styles.headerLink}>Home</p>
           </Link>
           {!token ? (
