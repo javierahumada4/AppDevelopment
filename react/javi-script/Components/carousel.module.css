@@ -1,0 +1,38 @@
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  
+  .carouselSlider {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+  }
+  
+  .carouselButton {
+    font-size: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 0.5%;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+  
+  .carouselButton:first-child {
+    left: 0;
+  }
+  
+  .carouselButton:last-child {
+    right: 0;
+  }
+  
