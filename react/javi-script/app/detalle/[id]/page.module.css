@@ -1,6 +1,35 @@
 .detailMain {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     padding: 20px;
-    margin-top: 5%;
+    background-color: #545454;
+}
+
+.detailContainer {
+    background-color: #232323;
+    padding: 3%;
+    margin: 2%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    width: 80%;
+    text-align: center;
+}
+
+.detailTitle {
+    font-size: 2rem;
+    color: rgba(220, 165, 40, 1);
+    margin-bottom: 20px;
+}
+
+.detailImage {
+    width: 60%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.detailDescription {
+    font-size: 1.2rem;
+    color: white;
+    line-height: 1.6;
 }

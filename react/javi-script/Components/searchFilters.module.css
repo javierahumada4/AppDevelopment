@@ -1,0 +1,60 @@
+.filterContainer {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;   
+} 
+
+.filterForm {
+    display: flex;
+    flex-direction: row;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    margin-right: 15%;
+}
+
+.priceLabel {
+    font-size: 1.5rem;
+    color: rgba(220, 165, 40, 1);
+    margin-bottom: 10px;
+}
+
+.priceInputs {
+    display: flex;
+    gap: 10px;
+}
+
+.priceInput {
+    background-color: rgba(180, 190, 180, 1);
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    color: #333;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.label {
+    font-size: 1.5rem;
+    color: rgba(220, 165, 40, 1);
+    margin-bottom: 5px;
+}
+
+
+.dropdown {
+    background-color: rgba(180, 190, 180, 1);
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    color: #333;
+}
+
+
