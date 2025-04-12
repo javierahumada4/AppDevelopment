@@ -79,7 +79,7 @@ export default function Main() {
                 <div className={`${styles.bannerContainer} ${styles.firstBanner}`}> 
                     <h2 className={styles.subtitle}>Featured <br></br>Products</h2>
                     <div className={styles.carouselContainer}>
-                        <Carousel visibleSlides={3} products={randomProducts}/>
+                        <Carousel visibleSlides={2} products={randomProducts}/>
                     </div>
                 </div>
                 <div className={`${styles.bannerContainer} ${styles.secondBanner}`}>
