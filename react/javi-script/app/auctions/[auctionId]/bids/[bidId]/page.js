@@ -1,4 +1,4 @@
-import BidDetailPage from "@/Components/BidDetailPage";
+import BidDetailPage from "@/Components/bidDetailPage";
 
 /**
  * Renders the detail page for a specific bid inside a specific auction.
