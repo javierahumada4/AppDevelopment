@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { AuctionsSearchResults } from "@/Components/auctions";
+import AuctionsSearchResults from "@/Components/auctions";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
 
