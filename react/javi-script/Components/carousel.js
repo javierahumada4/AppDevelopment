@@ -108,7 +108,7 @@ const Carousel = ({ auctions, visibleSlides }) => {
     >
       <button onClick={prevSlide} className={styles.carouselButton}>‹</button>
       <div className={styles.carouselSlider}>
-        {getVisibleAuctions().map((auction) => (
+        {getVisibleProducts().map((auction) => (
           <AuctionCardItem key={auction.id} auction={auction} />
         ))}
       </div>
