@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import styles from "../Components/carousel.module.css";
-import AuctionCardItem from "./AuctionCardItem"; // adjust path if needed
+import AuctionCardItem from "./auctionCardItem"; // adjust path if needed
 
 const Carousel = ({ products, visibleSlides }) => {
   // Ensure products is an array
