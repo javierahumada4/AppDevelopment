@@ -5,7 +5,7 @@ import AuctionCardItem from "./auctionCardItem"; // adjust path if needed
 
 const Carousel = ({ auctions, visibleSlides }) => {
   // Ensure products is an array
-  const auctionsArray = Array.isArray(auctions) ? auctions : [];
+  const productsArray = Array.isArray(auctions) ? auctions : [];
   
   
   const [currentIndex, setCurrentIndex] = useState(0);
