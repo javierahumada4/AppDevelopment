@@ -98,7 +98,7 @@ export default function Bid() {
                         </select>
                     </div>
 
-                    <div className={styles.buttonContainer}>
+                    {/* <div className={styles.buttonContainer}>
                         {isEditing ? (
                                 <div className = {styles.buttonContainer}>
                                     <button className={styles.editButton} onClick={handleUpdate}>Dejar de Editar</button>
@@ -118,7 +118,7 @@ export default function Bid() {
                                     )}   
                                 </>                
                             )}
-                    </div>
+                    </div> */}
                 </div>       
             </div>
         </main>
