@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "../Components/carousel.module.css";
 import AuctionCardItem from "./auctionCardItem"; // adjust path if needed
 
-const Carousel = ({ products, visibleSlides }) => {
+const Carousel = ({ auctions, visibleSlides }) => {
   // Ensure products is an array
   const auctionsArray = Array.isArray(auctions) ? auctions : [];
   
