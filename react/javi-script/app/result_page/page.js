@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
-import Products from "@/Components/products";
+import { AuctionsSearchResults } from "@/Components/auctions";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
 
@@ -12,7 +12,7 @@ function ResultContent() {
   return (
     <>
       <h1 className={styles.title}>Search Results for: {searchQuery ? searchQuery : 'All'}</h1>
-      <Products searchQuery={searchQuery} />
+      <AuctionsSearchResults searchQuery={searchQuery} />
     </>
   );
 }

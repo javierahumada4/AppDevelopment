@@ -1,0 +1,157 @@
+import React, { useEffect, useState } from "react";
+import styles from "../Components/auctions.module.css";
+import { useRouter } from "next/navigation"; // for redirects
+
+/**
+ * Displays detailed information of a specific auction.
+ *
+ * @component
+ * @param {Object} props
+ * @param {string} props.auctionId - The ID of the auction.
+ * @returns {JSX.Element}
+ */
+export function AuctionDetails({ auctionId }) {
+  const [auction, setAuction] = useState(null);
+  const [bids, setBids] = useState([]);
+  const [timeLeft, setTimeLeft] = useState("");
+
+  const calculateTimeLeft = (closingDate) => {
+    const end = new Date(closingDate);
+    const now = new Date();
+    const diff = end - now;
+
+    if (diff <= 0) return "Auction closed";
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    return `${hours}h ${minutes}m ${seconds}s`;
+  };
+
+  useEffect(() => {
+    fetch(`https://your-backend.com/api/auctions/${auctionId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setAuction(data);
+        setTimeLeft(calculateTimeLeft(data.closing_date));
+      });
+
+    fetch(`https://your-backend.com/api/auctions/${auctionId}/bids`)
+      .then((res) => res.json())
+      .then((data) => setBids(data));
+
+    const interval = setInterval(() => {
+      if (auction?.closing_date) {
+        setTimeLeft(calculateTimeLeft(auction.closing_date));
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [auctionId, auction?.closing_date]);
+
+  if (!auction) return <p>Loading...</p>;
+
+  return (
+    <div className={styles.productDetails}>
+      <img src={auction.thumbnail} alt={auction.title} className={styles.productImage} />
+      <h2 className={styles.productTitle}>{auction.title}</h2>
+      <p className={styles.productDescription}>{auction.description}</p>
+      <p className={styles.productPrice}>Price: ${auction.price}</p>
+      <p className={styles.timer}>Time left: {timeLeft}</p>
+      <BidsList bids={bids} auctionId={auctionId} />
+    </div>
+  );
+}
+
+/**
+ * Displays a list of bids and handles placing new bids.
+ *
+ * @param {Object} props
+ * @param {Array} props.bids - List of bids for the auction.
+ * @param {string} props.auctionId - ID of the auction to place bids for.
+ */
+function BidsList({ bids, auctionId }) {
+  const [showBidForm, setShowBidForm] = useState(false);
+  const [bidAmount, setBidAmount] = useState("");
+  const router = useRouter();
+
+  const handleSubmitBid = async (e) => {
+    e.preventDefault();
+
+    const token = localStorage.getItem("token"); // or use cookies
+    const res = await fetch(`https://your-backend.com/api/auctions/${auctionId}/bids/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ price: parseFloat(bidAmount) }),
+    });
+
+    if (!res.ok) {
+      console.error("Failed to submit bid.");
+      return;
+    }
+
+    // Refresh page or fetch bids again
+    setBidAmount("");
+    setShowBidForm(false);
+    window.location.reload(); // simple refresh for now
+  };
+
+  const handleBidderClick = (bidId) => {
+    router.push(`/auctions/${auctionId}/bids/${bidId}`);
+  };
+  const token = localStorage.getItem("token");
+
+  return (
+    <>
+      <ul className={styles.bidsList}>
+        {bids.map((bid) => (
+          <li key={bid.id} className={styles.bidItem}>
+            <p className={styles.bidAmount}>Bid: ${bid.price}</p>
+            <p className={styles.bidDate}>
+              Placed on: {new Date(bid.creation_date).toLocaleString()}
+            </p>
+            <p className={styles.bidder}>
+              Bidder:{" "}
+              <button
+                className={styles.bidderLink}
+                onClick={() => handleBidderClick(bid.id)}
+              >
+                {bid.bidder_name}
+              </button>
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      {!auction.is_open ? (
+        <p className={styles.closedMessage}>This auction is closed. You can no longer place or modify bids.</p>
+      ) : token ? (
+        showBidForm ? (
+          <form onSubmit={handleSubmitBid} className={styles.bidForm}>
+            <input
+              type="number"
+              placeholder="Your bid amount"
+              value={bidAmount}
+              onChange={(e) => setBidAmount(e.target.value)}
+              className={styles.bidInput}
+            />
+            <button type="submit" className={styles.submitBidButton}>
+              Submit Bid
+            </button>
+          </form>
+        ) : (
+          <button onClick={() => setShowBidForm(true)} className={styles.bidButton}>
+            Place a Bid
+          </button>
+        )
+      ) : (
+        <p className={styles.loginToBidMessage}>You must be logged in to place a bid.</p>
+      )}
+    </>
+  );
+  
+}

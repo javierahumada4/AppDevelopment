@@ -4,60 +4,70 @@ import PriceSlider from "../Components/priceSlider";
 import CategorySelector from "../Components/categorySelector";
 import PriceInputs from "../Components/priceInputs";
 
-const filterByCategory = (products, selectedCategory) => {
-  if (selectedCategory) {
-    return products.filter(
-      (product) =>
-        product.category &&
-        product.category.toLowerCase() === selectedCategory.toLowerCase()
-    );
+/**
+ * Constructs the backend API URL with query parameters.
+ *
+ * @param {string} searchQuery - Search term entered by the user.
+ * @param {string} selectedCategory - Selected category.
+ * @param {[number, number]} priceRange - Price range [min, max].
+ * @returns {string} - The complete URL to fetch auctions from.
+ */
+const determineFetchURL = (searchQuery, selectedCategory, priceRange) => {
+  const baseURL = "https://your-backend.com/api/auctions/"; // Replace with your actual backend URL
+  const params = new URLSearchParams();
+
+  if (searchQuery) params.append("text", searchQuery);
+  if (selectedCategory) params.append("category", selectedCategory);
+
+  if (priceRange?.length === 2) {
+    const [minPrice, maxPrice] = priceRange;
+    if (minPrice !== null && minPrice !== undefined)
+      params.append("min_price", minPrice);
+    if (maxPrice !== null && maxPrice !== undefined)
+      params.append("max_price", maxPrice);
   }
-  return products;
+
+  return `${baseURL}?${params.toString()}`;
 };
 
-const filterByPrice = (products, priceRange) => {
-  const [minPrice, upperBound] = priceRange;
-  return products.filter((product) => {
-    return product.price >= minPrice && product.price <= upperBound;
-  });
-};
+/**
+ * Fetches auctions based on search and filters.
+ *
+ * @param {string} searchQuery
+ * @param {string} selectedCategory
+ * @param {[number, number]} priceRange
+ * @param {function} setAuctions
+ */
+function fetchAuctions(searchQuery, selectedCategory, priceRange, setAuctions) {
+  const fetchURL = determineFetchURL(searchQuery, selectedCategory, priceRange);
 
-const determineFetchURL = (searchQuery, selectedCategory) => {
-  if (searchQuery) {
-    return `https://dummyjson.com/products/search?q=${encodeURIComponent(
-      searchQuery
-    )}`;
-  } else if (selectedCategory) {
-    return `https://dummyjson.com/products/category/${encodeURIComponent(
-      selectedCategory
-    )}`;
-  }
-  return "https://dummyjson.com/products";
-};
+  fetch(fetchURL)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Server error: ${response.status}`);
+      return response.json();
+    })
+    .then((data) => setAuctions(data))
+    .catch((error) => console.error("Error fetching auctions:", error));
+}
 
-export function filterProducts(searchQuery, selectedCategory, priceRange, setProducts) {
-  const fetchURL = determineFetchURL(searchQuery, selectedCategory);
-
-    fetch(fetchURL)
-      .then((response) => response.json())
-      .then((data) => {
-        let products = data.products || [];
-
-        if (selectedCategory) {
-          products = filterByCategory(products, selectedCategory);
-        }
-
-        products = filterByPrice(products, priceRange);
-        setProducts(products);
-      });}
-
-function SearchFilters({ setProducts, searchQuery }) {
+/**
+ * Filter panel component for auction listings.
+ *
+ * Renders filter UI elements (price inputs, slider, category selector) and
+ * triggers auction fetching when filters change.
+ *
+ * @component
+ * @param {Object} props - Component props.
+ * @param {function} props.setAuctions - State setter to update the auctions in the parent component.
+ * @param {string} props.searchQuery - Current search query used for filtering.
+ */
+function SearchFilters({ setAuctions, searchQuery }) {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [priceRange, setPriceRange] = useState([0, 20000]);
 
 
   useEffect(() => {
-      filterProducts(searchQuery, selectedCategory, priceRange, setProducts);
+      fetchAuctions(searchQuery, selectedCategory, priceRange, setAuctions);
     }
     , [searchQuery, selectedCategory, priceRange]);
 

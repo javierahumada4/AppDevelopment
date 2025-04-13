@@ -1,11 +1,12 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { Product } from "@/Components/products";
 import styles from "../Components/carousel.module.css";
+import AuctionCardItem from "./AuctionCardItem"; // adjust path if needed
 
 const Carousel = ({ products, visibleSlides }) => {
   // Ensure products is an array
-  const productsArray = Array.isArray(products) ? products : [];
+  const auctionsArray = Array.isArray(auctions) ? auctions : [];
+  
   
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
@@ -107,8 +108,8 @@ const Carousel = ({ products, visibleSlides }) => {
     >
       <button onClick={prevSlide} className={styles.carouselButton}>‹</button>
       <div className={styles.carouselSlider}>
-        {getVisibleProducts().map((product, index) => (
-          <Product key={`${product.id}-${index}`} product={product} />
+        {getVisibleAuctions().map((auction) => (
+          <AuctionCardItem key={auction.id} auction={auction} />
         ))}
       </div>
       <button onClick={nextSlide} className={styles.carouselButton}>›</button>

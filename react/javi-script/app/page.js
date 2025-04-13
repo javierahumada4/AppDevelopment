@@ -1,103 +1,68 @@
 "use client";
 import { useState, useEffect } from "react";
 import styles from "../app/page.module.css";
-import Cookies from "js-cookie";
 import Carousel from "@/Components/carousel.js";
 
+/**
+ * Homepage that displays auction carousels.
+ */
 export default function Main() {
-    const [randomProducts, setRandomProducts] = useState([]);
-    const [watchProducts, setWatchProducts] = useState([]);
-    const [hotDealsProducts, setHotDealsProducts] = useState([]);
+  const [featuredAuctions, setFeaturedAuctions] = useState([]);
+  const [watchAuctions, setWatchAuctions] = useState([]);
+  const [premiumAuctions, setPremiumAuctions] = useState([]);
 
-    useEffect(() => {
-        // Fetch products when component mounts
-        fetch("https://dummyjson.com/products")
-            .then((response) => response.json())
-            .then((data) => {
-                const randomProducts = data.products
-                    .sort(() => Math.random() - 0.5)
-                    .slice(0, 10);
-                
-                const randomProductsList = randomProducts.map((product) => ({
-                    id: product.id,
-                    title: product.title,
-                    description: product.description,
-                    price: product.price,
-                    thumbnail: product.thumbnail,
-                }));
-                
-                setRandomProducts(randomProductsList);
-            })
-    }, []); // Empty dependency array means this runs once on mount
+  useEffect(() => {
+    // Featured: get any random 10 auctions
+    fetch("https://your-backend.com/api/auctions/")
+      .then((res) => res.json())
+      .then((data) => {
+        const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);
+        setFeaturedAuctions(shuffled);
+      });
+  }, []);
 
-    useEffect(() => {
-        fetch("https://dummyjson.com/products/search?q=rolex")
-            .then((response) => response.json())
-            .then((data) => {
-                const watchProducts = data.products
-                
-                const watchProductsList = watchProducts.map((product) => ({
-                    id: product.id,
-                    title: product.title,
-                    description: product.description,
-                    price: product.price,
-                    thumbnail: product.thumbnail,
-                }));
-                
-                setWatchProducts(watchProductsList);
-            });
-    }
-    , []); // Empty dependency array means this runs once on mount
+  useEffect(() => {
+    // Watches: query "rolex" auctions
+    fetch("https://your-backend.com/api/auctions?search=rolex")
+      .then((res) => res.json())
+      .then((data) => setWatchAuctions(data));
+  }, []);
 
-    useEffect(() => {
-        // Get random items with price over 100
-        fetch("https://dummyjson.com/products?100")
-            .then((response) => response.json())
-            .then((data) => {
-                const filteredProducts = data.products
-                    .filter((product) => product.price > 100)
-                    .sort(() => Math.random() - 0.5)
-                    .slice(0, 10);
-                const filteredProductsList = filteredProducts.map((product) => ({
-                    id: product.id,
-                    title: product.title,
-                    description: product.description,
-                    price: product.price,
-                    thumbnail: product.thumbnail,
-                }));
-                setHotDealsProducts(filteredProductsList);
-            });
-    }
-    , []); // Empty dependency array means this runs once on mount
+  useEffect(() => {
+    // Hot deals: filter by price > 100
+    fetch("https://your-backend.com/api/auctions?min_price=100")
+      .then((res) => res.json())
+      .then((data) => {
+        const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);
+        setPremiumAuctions(shuffled);
+      });
+  }, []);
 
+  return (
+    <div className={styles.mainContainer}>
+      <h1 className={styles.title}>Welcome to J A B I D S</h1>
+      <p className={styles.description}>Scroll Down to find the best opportunities!</p>
 
-    return (
-        <>
-            <div className={styles.mainContainer}>
-                <h1 className={styles.title}>Welcome to J A B I D S</h1>
-                <p className={styles.description}>Scroll Down to find the best opportunities!</p>
-                <div className={`${styles.bannerContainer} ${styles.firstBanner}`}> 
-                    <h2 className={styles.subtitle}>Featured <br></br>Products</h2>
-                    <div className={styles.carouselContainer}>
-                        <Carousel visibleSlides={2} products={randomProducts}/>
-                    </div>
-                </div>
-                <div className={`${styles.bannerContainer} ${styles.secondBanner}`}>
-                    <h2 className={styles.subtitle}>Featured <br></br>Watches</h2>
-                    <div className={styles.carouselContainer}>
-                        <Carousel visibleSlides={3} products={watchProducts}/>
-                    </div>
+      <div className={`${styles.bannerContainer} ${styles.firstBanner}`}>
+        <h2 className={styles.subtitle}>Featured <br />Auctions</h2>
+        <div className={styles.carouselContainer}>
+          <Carousel visibleSlides={2} auctions={featuredAuctions} />
+        </div>
+      </div>
 
-                </div>
-                <div className={`${styles.bannerContainer} ${styles.thirdBanner}`}>
-                    <h2 className={styles.subtitle}>
-                        Hot <br></br>Deals
-                    </h2>
-                    <div className={styles.carouselContainer}>
-                        <Carousel visibleSlides={4} products={hotDealsProducts}/>
-                    </div>
-                </div>
-            </div>
-        </>
-    );
+      <div className={`${styles.bannerContainer} ${styles.secondBanner}`}>
+        <h2 className={styles.subtitle}>Featured <br />Watches</h2>
+        <div className={styles.carouselContainer}>
+          <Carousel visibleSlides={3} auctions={watchAuctions} />
+        </div>
+      </div>
+
+      <div className={`${styles.bannerContainer} ${styles.thirdBanner}`}>
+        <h2 className={styles.subtitle}>Hot <br />Deals</h2>
+        <div className={styles.carouselContainer}>
+          <Carousel visibleSlides={4} auctions={premiumAuctions} />
+        </div>
+      </div>
+    </div>
+  );
 }
