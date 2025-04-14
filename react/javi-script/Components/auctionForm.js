@@ -11,7 +11,6 @@ import Cookies from "js-cookie";
  * AuctionForm handles both creation and editing of an auction.
  */
 export default function AuctionForm() {
-  const { id } = useParams(); // auction ID from route
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -24,29 +23,6 @@ export default function AuctionForm() {
   });
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const isEditing = id && !isNaN(Number(id));;
-
-  useEffect(() => {
-    if (isEditing) {
-      fetch(`https://jabids-backend-2.onrender.com/api/auctions/${id}/`)
-        .then((res) => res.json())
-        .then((data) => {
-          setFormData({
-            title: data.title,
-            description: data.description,
-            thumbnail: data.thumbnail,
-            starting_price: data.starting_price,
-            closing_date: data.closing_date,
-            stock: data.stock,
-            rating: data.rating,
-            brand: data.brand,
-          });
-          setSelectedCategory(data.category); // Assume backend returns category as string (name)
-        })
-        .catch((err) => console.error("Error fetching auction:", err));
-    }
-  }, [id]);
-
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -54,10 +30,8 @@ export default function AuctionForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const method = isEditing ? "PATCH" : "POST";
-    const url = isEditing
-      ? `https://jabids-backend-2.onrender.com/api/auctions/${id}/`
-      : `https://jabids-backend-2.onrender.com/api/auctions/`;
+    const method = "POST";
+    const url = `https://jabids-backend-2.onrender.com/api/auctions/`;
 
     const response = await fetch(url, {
       method,
@@ -84,7 +58,7 @@ export default function AuctionForm() {
 
   return (
     <div className={styles.formContainer}>
-      <h2>{isEditing ? "Edit Auction" : "Create Auction"}</h2>
+      <h2>{"Create Auction"}</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
         <input
           name="title"
@@ -147,7 +121,7 @@ export default function AuctionForm() {
           onChange={handleChange}
         />
         <button type="submit">
-          {isEditing ? "Update Auction" : "Create Auction"}
+          {"Create Auction"}
         </button>
       </form>
     </div>
