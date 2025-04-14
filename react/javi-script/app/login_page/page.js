@@ -31,7 +31,7 @@ export default function Main(){
         }
 
         try {
-            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/login/", {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/token/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
