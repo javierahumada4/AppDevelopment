@@ -17,7 +17,7 @@ export default function CategorySelector({ selectedCategory, setSelectedCategory
       .then((response) => response.json())
       .then((data) => {
         // Expecting backend to return a list of category objects like { name: "Electronics" }
-        const categoryNames = data.map((category) => category.name);
+        const categoryNames = data.results.map((category) => category.name);
         setCategories(categoryNames);
       })
       .catch((error) => console.error("Error fetching categories:", error));
