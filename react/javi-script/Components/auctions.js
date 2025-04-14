@@ -14,13 +14,19 @@ import Cookies from "js-cookie";
  */
 export default function AuctionsSearchResults({ searchQuery }) {
   const [auctions, setAuctions] = useState([]);
+  const redirect = handleRedirect()
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    redirect("/auctions/new");
+  };
 
   return (
     <div className={styles.productsContainer}>
       <SearchFilters searchQuery={searchQuery} setAuctions={setAuctions} />
     {Cookies.get("token") && (
       <button
-        onClick={() => handleRedirect()("/auctions/new")}
+        onClick={handleClick}
         className={styles.createAuctionButton}
       >
         Create New Auction
