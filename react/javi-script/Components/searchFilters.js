@@ -46,7 +46,7 @@ function fetchAuctions(searchQuery, selectedCategory, priceRange, setAuctions) {
       if (!response.ok) throw new Error(`Server error: ${response.status}`);
       return response.json();
     })
-    .then((data) => setAuctions(data))
+    .then((data) => setAuctions(data.results))
     .catch((error) => console.error("Error fetching auctions:", error));
 }
 
