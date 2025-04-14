@@ -9,16 +9,16 @@ import { AuctionDetails } from "@/Components/auctionDetails";
  * Extracts auction ID from the URL and passes it to the details component.
  */
 function DetailPage() {
-  const { id } = useParams(); // Get auction ID from URL
+  const { auctionId } = useParams(); // Get auction ID from URL
 
-  if (!id) {
+  if (!auctionId) {
     return <p className={styles.detailMain}>Auction ID not found in URL.</p>;
   }
 
   return (
     <main className={styles.detailMain}>
       <div className={styles.detailContainer}>
-        <AuctionDetails auctionId={id} />
+        <AuctionDetails auctionId={auctionId} />
       </div>
     </main>
   );
