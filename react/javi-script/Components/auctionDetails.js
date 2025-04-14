@@ -59,7 +59,7 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productDescription}>{auction.description}</p>
       <p className={styles.productPrice}>Price: ${auction.price}</p>
       <p className={styles.timer}>Time left: {timeLeft}</p>
-      <BidsList bids={bids} auctionId={auctionId} />
+      <BidsList bids={bids} auctionId={auctionId} auction={auction} />
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function AuctionDetails({ auctionId }) {
  * @param {Array} props.bids - List of bids for the auction.
  * @param {string} props.auctionId - ID of the auction to place bids for.
  */
-function BidsList({ bids, auctionId }) {
+function BidsList({ bids, auctionId, auction }) {
   const [showBidForm, setShowBidForm] = useState(false);
   const [bidAmount, setBidAmount] = useState("");
   const router = useRouter();
