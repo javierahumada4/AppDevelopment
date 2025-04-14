@@ -33,7 +33,7 @@ export function AuctionDetails({ auctionId }) {
     fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}`)
       .then((res) => res.json())
       .then((data) => {
-        setAuction(data);
+        setAuction(data.results);
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
