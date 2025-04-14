@@ -39,7 +39,7 @@ export function AuctionDetails({ auctionId }) {
 
     fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids`)
       .then((res) => res.json())
-      .then((data) => setBids(data));
+      .then((data) => setBids(data.results));
 
     const interval = setInterval(() => {
       if (auction?.closing_date) {
