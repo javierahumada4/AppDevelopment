@@ -16,7 +16,7 @@ export default function AuctionForm() {
     description: "",
     thumbnail: "",
     starting_price: 0,
-    closing_date: "",
+    closing_date: "", 
     stock: 1,
     rating: 1,
     brand: "",
