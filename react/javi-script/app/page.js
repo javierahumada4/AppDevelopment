@@ -16,7 +16,7 @@ export default function Main() {
     fetch("https://jabids-backend-2.onrender.com/api/auctions/")
       .then((res) => res.json())
       .then((data) => {
-        const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);
+        const shuffled = data.results.sort(() => Math.random() - 0.5).slice(0, 10);
         setFeaturedAuctions(shuffled);
       });
   }, []);
@@ -25,7 +25,7 @@ export default function Main() {
     // Watches: query "rolex" auctions
     fetch("https://jabids-backend-2.onrender.com/api/auctions?search=rolex")
       .then((res) => res.json())
-      .then((data) => setWatchAuctions(data));
+      .then((data) => setWatchAuctions(data.results));
   }, []);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function Main() {
     fetch("https://jabids-backend-2.onrender.com/api/auctions?min_price=100")
       .then((res) => res.json())
       .then((data) => {
-        const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);
+        const shuffled = data.results.sort(() => Math.random() - 0.5).slice(0, 10);
         setPremiumAuctions(shuffled);
       });
   }, []);
