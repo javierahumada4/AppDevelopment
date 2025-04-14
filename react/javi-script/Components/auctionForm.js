@@ -24,7 +24,7 @@ export default function AuctionForm() {
   });
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const isEditing = Boolean(id);
+  const isEditing = id && !isNaN(Number(id));;
 
   useEffect(() => {
     if (isEditing) {
