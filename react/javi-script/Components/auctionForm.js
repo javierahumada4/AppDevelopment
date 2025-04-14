@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation"; // or useRouter().query if using pages/
-import styles from "../Components/auctions.module.css";
+import styles from "../Components/auctionForm.module.css";
 import handleRedirect from "@/Components/router";
 import CategorySelector from "./categorySelector";
 import Cookies from "js-cookie";

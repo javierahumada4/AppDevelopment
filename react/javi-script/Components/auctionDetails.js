@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import styles from "../Components/auctions.module.css";
+import styles from "../Components/auctionDetails.module.css";
 import { useRouter } from "next/navigation"; // for redirects
 
 /**
