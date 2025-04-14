@@ -13,7 +13,7 @@ export default function Main() {
 
   useEffect(() => {
     // Featured: get any random 10 auctions
-    fetch("https://your-backend.com/api/auctions/")
+    fetch("https://jabids-backend-2.onrender.com/api/auctions/")
       .then((res) => res.json())
       .then((data) => {
         const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);
@@ -23,14 +23,14 @@ export default function Main() {
 
   useEffect(() => {
     // Watches: query "rolex" auctions
-    fetch("https://your-backend.com/api/auctions?search=rolex")
+    fetch("https://jabids-backend-2.onrender.com/api/auctions?search=rolex")
       .then((res) => res.json())
       .then((data) => setWatchAuctions(data));
   }, []);
 
   useEffect(() => {
     // Hot deals: filter by price > 100
-    fetch("https://your-backend.com/api/auctions?min_price=100")
+    fetch("https://jabids-backend-2.onrender.com/api/auctions?min_price=100")
       .then((res) => res.json())
       .then((data) => {
         const shuffled = data.sort(() => Math.random() - 0.5).slice(0, 10);

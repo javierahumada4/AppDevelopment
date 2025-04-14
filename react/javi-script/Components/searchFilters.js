@@ -13,7 +13,7 @@ import PriceInputs from "../Components/priceInputs";
  * @returns {string} - The complete URL to fetch auctions from.
  */
 const determineFetchURL = (searchQuery, selectedCategory, priceRange) => {
-  const baseURL = "https://your-backend.com/api/auctions/"; // Replace with your actual backend URL
+  const baseURL = "https://jabids-backend-2.onrender.com/api/auctions/"; // Replace with your actual backend URL
   const params = new URLSearchParams();
 
   if (searchQuery) params.append("text", searchQuery);

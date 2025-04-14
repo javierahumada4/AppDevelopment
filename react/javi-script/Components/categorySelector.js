@@ -13,7 +13,7 @@ export default function CategorySelector({ selectedCategory, setSelectedCategory
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch("https://your-backend.com/api/categories/")
+    fetch("https://jabids-backend-2.onrender.com/api/categories/")
       .then((response) => response.json())
       .then((data) => {
         // Expecting backend to return a list of category objects like { name: "Electronics" }

@@ -30,14 +30,14 @@ export function AuctionDetails({ auctionId }) {
   };
 
   useEffect(() => {
-    fetch(`https://your-backend.com/api/auctions/${auctionId}`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}`)
       .then((res) => res.json())
       .then((data) => {
         setAuction(data);
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
-    fetch(`https://your-backend.com/api/auctions/${auctionId}/bids`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids`)
       .then((res) => res.json())
       .then((data) => setBids(data));
 
@@ -80,7 +80,7 @@ function BidsList({ bids, auctionId }) {
     e.preventDefault();
 
     const token = localStorage.getItem("token"); // or use cookies
-    const res = await fetch(`https://your-backend.com/api/auctions/${auctionId}/bids/`, {
+    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

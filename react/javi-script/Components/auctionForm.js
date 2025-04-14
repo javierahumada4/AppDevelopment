@@ -28,7 +28,7 @@ export default function AuctionForm() {
 
   useEffect(() => {
     if (isEditing) {
-      fetch(`https://your-backend.com/api/auctions/${id}/`)
+      fetch(`https://jabids-backend-2.onrender.com/api/auctions/${id}/`)
         .then((res) => res.json())
         .then((data) => {
           setFormData({
@@ -56,8 +56,8 @@ export default function AuctionForm() {
 
     const method = isEditing ? "PATCH" : "POST";
     const url = isEditing
-      ? `https://your-backend.com/api/auctions/${id}/`
-      : `https://your-backend.com/api/auctions/`;
+      ? `https://jabids-backend-2.onrender.com/api/auctions/${id}/`
+      : `https://jabids-backend-2.onrender.com/api/auctions/`;
 
     const response = await fetch(url, {
       method,

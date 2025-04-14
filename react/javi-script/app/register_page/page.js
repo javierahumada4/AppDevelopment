@@ -86,7 +86,7 @@ function validatePasswordMatch({formData, setErrors})
 }
 
 async function registerBackend({formData, router}) {
-    const response = await fetch('https://das-p2-backend.onrender.com/api/users/register/', {
+    const response = await fetch('https://jabids-backend-2.onrender.com/api/users/register/', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
