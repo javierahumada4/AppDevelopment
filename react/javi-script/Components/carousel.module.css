@@ -35,4 +35,33 @@
   .carouselButton:last-child {
     right: 0;
   }
+
+  .carouselItem {
+    background-color: #333;
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .carouselItem:hover {
+    transform: scale(1.03);
+  }
+  
+  .carouselImage {
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  .carouselTitle {
+    font-size: 1.2rem;
+    color: rgba(220, 165, 40, 1);
+    margin-top: 0.5rem;
+  }
+  
+  .carouselPrice {
+    font-size: 1rem;
+    color: white;
+  }
   
