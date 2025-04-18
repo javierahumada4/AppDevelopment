@@ -37,7 +37,7 @@ export default function AuctionForm() {
       method,
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("token")}`, // or Cookies
+        "Authorization": `Bearer ${localStorage.getItem("token")}`, // or Cookies
       },
       body: JSON.stringify({
         ...formData,

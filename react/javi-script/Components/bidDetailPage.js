@@ -47,7 +47,7 @@ export default function BidDetailPage({ auctionId, bidId }) {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${Cookies.get("token")}`,
+          "Authorization": `Bearer ${Cookies.get("token")}`,
         },
         body: JSON.stringify({ price: parseFloat(newPrice) }),
       }
@@ -79,7 +79,7 @@ export default function BidDetailPage({ auctionId, bidId }) {
       `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${bidId}/`,
       {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${Cookies.get("token")}` },
+        headers: { "Authorization": `Bearer ${Cookies.get("token")}` },
       }
     );
 
