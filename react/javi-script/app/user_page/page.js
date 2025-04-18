@@ -67,20 +67,6 @@ export default function User() {
 
     const handleUpdate = async () => {
         console.log('Usuario a guardar:', user);
-
-        const formattedBirthDate = user.birth_date
-            ? new Date(user.birth_date).toISOString().split("T")[0]
-            : null;
-
-        const dataToUpdate = {
-            first_name:  user.first_name,
-            last_name:   user.last_name,
-            username:    user.username,
-            birth_date:  formattedBirthDate,
-            municipality:user.municipality,
-            locality:    user.locality,
-        };
-
         try {
             const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
                 method: "PATCH",
@@ -88,7 +74,7 @@ export default function User() {
                     "Authorization": `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(dataToUpdate),
+                body: JSON.stringify(user),
             });
 
             if (!response.ok) {
