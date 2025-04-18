@@ -68,22 +68,17 @@ export default function User() {
     const handleUpdate = async () => {
         console.log('Usuario a guardar:', user);
 
-        const {
-            first_name,
-            last_name,
-            username,
-            birth_date,
-            municipality,
-            locality,
-        } = user;
-    
+        const formattedBirthDate = user.birth_date
+            ? new Date(user.birth_date).toISOString().split("T")[0]
+            : null;
+
         const dataToUpdate = {
-            first_name,
-            last_name,
-            username,
-            birth_date,
-            municipality,
-            locality,
+            first_name:  user.first_name,
+            last_name:   user.last_name,
+            username:    user.username,
+            birth_date:  formattedBirthDate,
+            municipality:user.municipality,
+            locality:    user.locality,
         };
 
         try {
