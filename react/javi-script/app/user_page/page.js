@@ -30,7 +30,7 @@ export default function User() {
         const getUser = async () => {
             console.log("Token almacenado:", Cookies.get("token"));
             try {
-                const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+                const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
                     method: "GET",
                     headers: {
                         "Authorization": `Bearer ${token}`,
@@ -68,7 +68,7 @@ export default function User() {
     const handleUpdate = async () => {
         console.log('Usuario a guardar:', user);
         try {
-            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
                 method: "PATCH",
                 headers: {
                     "Authorization": `Bearer ${token}`,
