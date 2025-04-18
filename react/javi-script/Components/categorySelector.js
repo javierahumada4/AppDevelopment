@@ -16,7 +16,6 @@ export default function CategorySelector({ selectedCategory, setSelectedCategory
     fetch("https://jabids-backend-2.onrender.com/api/auctions/categories/")
       .then((response) => response.json())
       .then((data) => {
-        // Expecting backend to return a list of category objects like { name: "Electronics" }
         const categoryNames = data.results.map((category) => category.name);
         setCategories(categoryNames);
       })

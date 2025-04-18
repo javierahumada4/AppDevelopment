@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 
 export default function PriceSlider({ min, max, priceRange, setPriceRange}) {
 
-    // Handle slider change
     const handleSliderChange = useCallback((_, newValue) => {
         setPriceRange(newValue); // newValue = [minValue, maxValue]
     }, []);

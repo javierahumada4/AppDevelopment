@@ -31,7 +31,6 @@ export default function BidDetailPage({ auctionId, bidId }) {
         setBid(data);
         setNewPrice(data.price);
 
-        // Fetch related auction to check if it's open
         return fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/`);
       })
       .then((res) => res.json())

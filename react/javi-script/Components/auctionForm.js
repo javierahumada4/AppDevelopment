@@ -1,6 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation"; // or useRouter().query if using pages/
+import React, { useState } from "react";
 import styles from "../Components/auctionForm.module.css";
 import handleRedirect from "@/Components/router";
 import CategorySelector from "./categorySelector";
@@ -37,11 +36,11 @@ export default function AuctionForm() {
       method,
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${localStorage.getItem("token")}`, // or Cookies
+        "Authorization": `Bearer ${Cookies.get("token")}`,
       },
       body: JSON.stringify({
         ...formData,
-        category: selectedCategory, // Send the selected category
+        category: selectedCategory,
       }),
     });
 
@@ -52,7 +51,7 @@ export default function AuctionForm() {
 
     const result = await response.json();
     console.log("Success:", result);
-    handleRedirect()("/auctions"); // Redirect to the auctions page
+    handleRedirect()("/auctions");
 
   };
 

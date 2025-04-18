@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "../Components/auctionDetails.module.css";
-import { useRouter } from "next/navigation"; // for redirects
+import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 
 /**
  * Displays detailed information of a specific auction.
@@ -79,7 +80,7 @@ function BidsList({ bids, auctionId, auction }) {
   const handleSubmitBid = async (e) => {
     e.preventDefault();
 
-    const token = localStorage.getItem("token"); // or use cookies
+    const token = Cookies.get("token");
     const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
       headers: {
@@ -94,16 +95,15 @@ function BidsList({ bids, auctionId, auction }) {
       return;
     }
 
-    // Refresh page or fetch bids again
     setBidAmount("");
     setShowBidForm(false);
-    window.location.reload(); // simple refresh for now
+    window.location.reload();
   };
 
   const handleBidderClick = (bidId) => {
     router.push(`/auctions/${auctionId}/bids/${bidId}`);
   };
-  const token = localStorage.getItem("token");
+  const token = Cookies.get("token");
 
   return (
     <>
