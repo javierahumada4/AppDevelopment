@@ -91,15 +91,7 @@ function BidsList({ bids, auctionId, auction }) {
     });
 
     if (!res.ok) {
-      const errorData = await res.json().catch(() => ({ error: "Unknown error" }));
-      console.error("Failed to submit bid:", errorData);
-      alert(
-        errorData.price?.[0] || 
-        errorData.auction_id?.[0] || 
-        errorData.detail || 
-        errorData.error || 
-        "Failed to submit bid."
-      );
+      console.error("Failed to submit bid.");
       return;
     }
 
