@@ -87,7 +87,7 @@ function BidsList({ bids, auctionId, auction }) {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({ price: parseFloat(bidAmount) }),
+      body: JSON.stringify({ price: parseFloat(bidAmount), auction_id: parseInt(auctionId),}),
     });
 
     if (!res.ok) {
