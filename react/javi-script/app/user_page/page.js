@@ -57,7 +57,7 @@ export default function User() {
 
     const handleLogout = () => {
         Cookies.remove("token");
-        window.location.href = "/main_page"; 
+        window.location.href = "/login_page"; 
     };
 
     const handleChange = (e) => {
@@ -68,21 +68,21 @@ export default function User() {
     const handleUpdate = async () => {
         console.log('Usuario a guardar:', user);
         try {
-            // const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
-            //     method: "PUT",
-            //     headers: {
-            //         "Authorization": `Bearer ${token}`,
-            //         "Content-Type": "application/json",
-            //     },
-            //     body: JSON.stringify(user),
-            // });
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+                method: "PATCH",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(user),
+            });
 
-            // if (!response.ok) {
-            //     throw new Error("Error al actualizar el perfil");
-            // }
+            if (!response.ok) {
+                throw new Error("Error al actualizar el perfil");
+            }
 
-            // const updatedUser = await response.json();
-            // setUser(updatedUser);
+            const updatedUser = await response.json();
+            setUser(updatedUser);
             setIsEditing(false);
         } catch (error) {
             console.error("Error actualizando los datos del usuario:", error);
