@@ -26,6 +26,31 @@ export default function AuctionForm() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const [user, setUser] = useState(null);
+  
+  useEffect(() => {
+    const getUser = async () => {
+        console.log("Token almacenado:", Cookies.get("token"));
+        try {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            const userData = await response.json();
+            console.log("Datos de usuario:", userData);
+            setUser(userData);
+        } catch (error) {
+            console.error("Error obteniendo los datos del usuario:", error);
+        }
+    }
+
+    getUser();
+  }, [token]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -35,6 +60,7 @@ export default function AuctionForm() {
     const payload = JSON.stringify({
         ...formData,
         category: selectedCategory,
+        creator: user.id,
       })
 
     console.log("Sent payload:", payload);
