@@ -32,20 +32,25 @@ export default function AuctionForm() {
     const method = "POST";
     const url = `https://jabids-backend-2.onrender.com/api/auctions/`;
 
+    const payload = JSON.stringify({
+        ...formData,
+        category: selectedCategory,
+      })
+
+    console.log("Sent payload:", payload);
+
     const response = await fetch(url, {
       method,
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${Cookies.get("token")}`,
       },
-      body: JSON.stringify({
-        ...formData,
-        category: selectedCategory,
-      }),
+      body: payload,
     });
 
     if (!response.ok) {
-      console.error("Failed to save auction");
+      const errorData = await response.json();
+      console.error("Failed to save auction", response.statusText, errorData);
       return;
     }
 
