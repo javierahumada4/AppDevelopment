@@ -4,7 +4,7 @@ import styles from "../Components/auctionForm.module.css";
 import handleRedirect from "@/Components/router";
 import CategorySelector from "./categorySelector";
 import Cookies from "js-cookie";
-
+import { useRouter } from 'next/navigation'; 
 
 /**
  * AuctionForm handles both creation and editing of an auction.
@@ -28,6 +28,7 @@ export default function AuctionForm() {
 
   const [user, setUser] = useState(null);
   const token = Cookies.get("token");
+  const router = useRouter();
   
   useEffect(() => {
     if (!token) {
