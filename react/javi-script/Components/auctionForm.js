@@ -27,10 +27,10 @@ export default function AuctionForm() {
   };
 
   const [user, setUser] = useState(null);
+  const token = Cookies.get("token");
   
   useEffect(() => {
     const getUser = async () => {
-        console.log("Token almacenado:", Cookies.get("token"));
         try {
             const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
                 method: "GET",
