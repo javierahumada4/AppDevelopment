@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "../Components/auctionForm.module.css";
 import handleRedirect from "@/Components/router";
 import CategorySelector from "./categorySelector";
