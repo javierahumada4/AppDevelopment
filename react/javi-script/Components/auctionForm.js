@@ -30,9 +30,15 @@ export default function AuctionForm() {
   const token = Cookies.get("token");
   
   useEffect(() => {
+    if (!token) {
+        router.push("/login_page");
+        return;
+    }
+
     const getUser = async () => {
+        console.log("Token almacenado:", Cookies.get("token"));
         try {
-            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
                 method: "GET",
                 headers: {
                     "Authorization": `Bearer ${token}`,
@@ -40,16 +46,22 @@ export default function AuctionForm() {
                 },
             });
 
+            if (!response.ok) {
+                router.push("/login_page");
+                return;
+            }
+
             const userData = await response.json();
             console.log("Datos de usuario:", userData);
             setUser(userData);
         } catch (error) {
             console.error("Error obteniendo los datos del usuario:", error);
+            router.push("/login_page");
         }
     }
 
     getUser();
-  }, [token]);
+  }, [token, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
