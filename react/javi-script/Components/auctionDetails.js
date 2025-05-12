@@ -76,7 +76,7 @@ export function AuctionDetails({ auctionId }) {
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
-    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${auctionId}`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/?auction_id=${auctionId}`)
       .then((res) => res.json())
       .then((data) => setBids(data.results));
 
