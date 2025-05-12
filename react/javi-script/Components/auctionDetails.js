@@ -218,7 +218,7 @@ function RatingForm({ auctionId, user }) {
     if (response.ok) {
       alert("Rating submitted successfully!");
     } else {
-      alert("Error submitting rating.");
+      alert("You already rated this auction.");
     }
   };
 
