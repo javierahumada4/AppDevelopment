@@ -103,60 +103,89 @@ export default function AuctionForm() {
     <div className={styles.formContainer}>
       <h2>{"Create Auction"}</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
-        <input
-          name="title"
-          placeholder="Title"
-          value={formData.title}
-          onChange={handleChange}
-        />
-        <textarea
-          name="description"
-          placeholder="Description"
-          value={formData.description}
-          onChange={handleChange}
-        />
-        <input
-          name="thumbnail"
-          placeholder="Thumbnail URL"
-          value={formData.thumbnail}
-          onChange={handleChange}
-        />
-        <input
-          name="starting_price"
-          type="number"
-          placeholder="Starting Price"
-          value={formData.starting_price}
-          onChange={handleChange}
-        />
-        <input
-          name="closing_date"
-          type="datetime-local"
-          placeholder="Closing Date"
-          value={formData.closing_date}
-          onChange={handleChange}
-        />
-        <div className={styles.formGroup}>
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Title</label>
+          <input
+            name="title"
+            className={styles.input}
+            value={formData.title}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Description</label>
+          <textarea
+            name="description"
+            className={styles.textarea}
+            value={formData.description}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Thumbnail URL</label>
+          <input
+            name="thumbnail"
+            className={styles.input}
+            value={formData.thumbnail}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Starting Price</label>
+          <input
+            name="starting_price"
+            type="number"
+            className={styles.input}
+            value={formData.starting_price}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Closing Date</label>
+          <input
+            name="closing_date"
+            type="datetime-local"
+            className={styles.input}
+            value={formData.closing_date}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
           <label className={styles.label}>Category</label>
           <CategorySelector
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
           />
         </div>
-        <input
-          name="stock"
-          type="number"
-          placeholder="Stock"
-          value={formData.stock}
-          onChange={handleChange}
-        />
-        <input
-          name="brand"
-          placeholder="Brand"
-          value={formData.brand}
-          onChange={handleChange}
-        />
-        <button type="submit">
-          {"Create Auction"}
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Stock</label>
+          <input
+            name="stock"
+            type="number"
+            className={styles.input}
+            value={formData.stock}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Brand</label>
+          <input
+            name="brand"
+            className={styles.input}
+            value={formData.brand}
+            onChange={handleChange}
+          />
+        </div>
+
+        <button type="submit" className={styles.submitButton}>
+          Create Auction
         </button>
       </form>
     </div>
