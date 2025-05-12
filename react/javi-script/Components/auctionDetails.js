@@ -159,7 +159,7 @@ function BidsList({ bids, auctionId, auction, user }) {
                 className={styles.bidderLink}
                 onClick={() => handleBidderClick(bid.id)}
               >
-                {bid.bidder_name.username}
+                {bid.bidder_name}
               </button>
             </p>
           </li>
