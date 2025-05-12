@@ -95,7 +95,7 @@ export default function AuctionForm() {
 
     const result = await response.json();
     console.log("Success:", result);
-    handleRedirect()("/auctions");
+    router.push("/");
 
   };
 
