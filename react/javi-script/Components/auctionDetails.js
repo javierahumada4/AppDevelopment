@@ -16,6 +16,43 @@ export function AuctionDetails({ auctionId }) {
   const [bids, setBids] = useState([]);
   const [timeLeft, setTimeLeft] = useState("");
 
+  const token = Cookies.get("token");
+  const [user, setUser] = useState(null);
+  
+  useEffect(() => {
+    if (!token) {
+        router.push("/login_page");
+        return;
+    }
+
+    const getUser = async () => {
+        console.log("Token almacenado:", Cookies.get("token"));
+        try {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (!response.ok) {
+                router.push("/login_page");
+                return;
+            }
+
+            const userData = await response.json();
+            console.log("Datos de usuario:", userData);
+            setUser(userData);
+        } catch (error) {
+            console.error("Error obteniendo los datos del usuario:", error);
+            router.push("/login_page");
+        }
+    }
+
+    getUser();
+  }, [token, router]);
+
   const calculateTimeLeft = (closingDate) => {
     const end = new Date(closingDate);
     const now = new Date();
@@ -60,7 +97,11 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productDescription}>{auction.description}</p>
       <p className={styles.productPrice}>Price: ${auction.price}</p>
       <p className={styles.timer}>Time left: {timeLeft}</p>
-      <BidsList bids={bids} auctionId={auctionId} auction={auction} />
+      <p className={styles.productRating}>
+        Rating: {auction.rating ? auction.rating.toFixed(2) : "No ratings yet"}
+      </p>
+      <RatingForm auctionId={auctionId} user={user}/>
+      <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
     </div>
   );
 }
@@ -72,7 +113,7 @@ export function AuctionDetails({ auctionId }) {
  * @param {Array} props.bids - List of bids for the auction.
  * @param {string} props.auctionId - ID of the auction to place bids for.
  */
-function BidsList({ bids, auctionId, auction }) {
+function BidsList({ bids, auctionId, auction, user }) {
   const [showBidForm, setShowBidForm] = useState(false);
   const [bidAmount, setBidAmount] = useState("");
   const router = useRouter();
@@ -80,43 +121,7 @@ function BidsList({ bids, auctionId, auction }) {
   const handleSubmitBid = async (e) => {
     e.preventDefault();
 
-    const token = Cookies.get("token");
-    const [user, setUser] = useState(null);
-    const router = useRouter();
     
-    useEffect(() => {
-      if (!token) {
-          router.push("/login_page");
-          return;
-      }
-  
-      const getUser = async () => {
-          console.log("Token almacenado:", Cookies.get("token"));
-          try {
-              const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
-                  method: "GET",
-                  headers: {
-                      "Authorization": `Bearer ${token}`,
-                      "Content-Type": "application/json",
-                  },
-              });
-  
-              if (!response.ok) {
-                  router.push("/login_page");
-                  return;
-              }
-  
-              const userData = await response.json();
-              console.log("Datos de usuario:", userData);
-              setUser(userData);
-          } catch (error) {
-              console.error("Error obteniendo los datos del usuario:", error);
-              router.push("/login_page");
-          }
-      }
-  
-      getUser();
-    }, [token, router]);
     
     const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
@@ -191,4 +196,52 @@ function BidsList({ bids, auctionId, auction }) {
     </>
   );
   
+}
+
+function RatingForm({ auctionId, user }) {
+  const [ratingValue, setRatingValue] = useState(1);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const token = Cookies.get("token");
+    if (!token) return;
+
+    const response = await fetch(
+      `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/ratings/`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ value: parseFloat(ratingValue), auction: auctionId, user: user.id }),
+      }
+    );
+
+    if (response.ok) {
+      alert("Rating submitted successfully!");
+    } else {
+      alert("Error submitting rating.");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className={styles.ratingForm}>
+      <label htmlFor="rating">Rate this auction:</label>
+      <select
+        id="rating"
+        value={ratingValue}
+        onChange={(e) => setRatingValue(Number(e.target.value))}
+      >
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <button type="submit" className={styles.submitRatingButton}>
+        Submit Rating
+      </button>
+    </form>
+  );
 }
