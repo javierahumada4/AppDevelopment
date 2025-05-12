@@ -99,3 +99,50 @@
     margin-top: 1rem;
   }
   
+  .productRating {
+  font-size: 1.2rem;
+  color: rgba(220, 165, 40, 1);
+  margin: 0.5rem 0;
+}
+
+.ratingForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.ratingForm label {
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ratingForm select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 1rem;
+  background-color: #444;
+  color: white;
+}
+
+.submitRatingButton {
+  background-color: rgba(70, 70, 70, 1);
+  color: rgba(220, 165, 40, 1);
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.submitRatingButton:hover {
+  background-color: rgba(90, 90, 90, 1);
+}
+
+.ratingMessage {
+  color: white;
+  margin-top: 1rem;
+}

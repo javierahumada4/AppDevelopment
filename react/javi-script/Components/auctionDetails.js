@@ -19,7 +19,7 @@ export function AuctionDetails({ auctionId }) {
   const token = Cookies.get("token");
   const [user, setUser] = useState(null);
   const router = useRouter();
-  
+
   useEffect(() => {
     if (!token) {
         router.push("/login_page");
@@ -98,9 +98,7 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productDescription}>{auction.description}</p>
       <p className={styles.productPrice}>Price: ${auction.price}</p>
       <p className={styles.timer}>Time left: {timeLeft}</p>
-      <p className={styles.productRating}>
-        Rating: {auction.rating ? auction.rating.toFixed(2) : "No ratings yet"}
-      </p>
+      <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
       <RatingForm auctionId={auctionId} user={user}/>
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
     </div>
@@ -161,7 +159,7 @@ function BidsList({ bids, auctionId, auction, user }) {
                 className={styles.bidderLink}
                 onClick={() => handleBidderClick(bid.id)}
               >
-                {bid.bidder_name}
+                {bid.bidder_name.username}
               </button>
             </p>
           </li>
