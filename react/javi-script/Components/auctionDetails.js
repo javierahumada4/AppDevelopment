@@ -76,7 +76,7 @@ export function AuctionDetails({ auctionId }) {
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
-    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${auctionId}`)
       .then((res) => res.json())
       .then((data) => setBids(data.results));
 
@@ -120,7 +120,7 @@ function BidsList({ bids, auctionId, auction, user }) {
   const handleSubmitBid = async (e) => {
     e.preventDefault();
     
-    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${auctionId}`, {
+    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
