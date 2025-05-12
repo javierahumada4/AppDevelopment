@@ -150,14 +150,6 @@ export default function AuctionForm() {
           onChange={handleChange}
         />
         <input
-          name="rating"
-          type="number"
-          step="0.1"
-          placeholder="Rating (1-5)"
-          value={formData.rating}
-          onChange={handleChange}
-        />
-        <input
           name="brand"
           placeholder="Brand"
           value={formData.brand}
