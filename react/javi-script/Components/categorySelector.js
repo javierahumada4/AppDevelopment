@@ -24,7 +24,6 @@ export default function CategorySelector({ selectedCategory, setSelectedCategory
 
   return (
     <div className={styles.formGroup}>
-      <label htmlFor="category" className={styles.label}></label>
       <select
         id="category"
         onChange={(e) => setSelectedCategory(e.target.value)}
