@@ -18,6 +18,7 @@ export function AuctionDetails({ auctionId }) {
 
   const token = Cookies.get("token");
   const [user, setUser] = useState(null);
+  const router = useRouter();
   
   useEffect(() => {
     if (!token) {
@@ -120,8 +121,6 @@ function BidsList({ bids, auctionId, auction, user }) {
 
   const handleSubmitBid = async (e) => {
     e.preventDefault();
-
-    
     
     const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
