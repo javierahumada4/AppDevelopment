@@ -106,6 +106,96 @@ export function AuctionDetails({ auctionId }) {
 }
 
 /**
+ * Component to display a list of comments and handle new comments.
+ * The component fetches comments from an API and allows users to submit new comments.
+ * The comments are displayed in a list format.
+ * If the user is not logged in and clicks on the button to place a bid, they will be redirected to the login page.
+ * @component
+ * 
+ */
+function ComentsList({ comments, auctionId }) {
+  const [showCommentForm, setShowCommentForm] = useState(false);
+  const [commentText, setCommentText] = useState("");
+  const router = useRouter();
+
+  const handleSubmitComment = async (e) => {
+    e.preventDefault();
+
+    const token = Cookies.get("token");
+    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
+      },
+      body: JSON.stringify({ text: commentText, auction_id: parseInt(auctionId),}),
+    });
+
+    if (!res.ok) {
+      console.error("Failed to submit comment.");
+      return;
+    }
+
+    setCommentText("");
+    setShowCommentForm(false);
+    window.location.reload();
+  };
+
+  const handleCommenterClick = (commentId) => {
+    router.push(`/auctions/${auctionId}/comments/${commentId}`);
+  };
+  const token = Cookies.get("token");
+  const handleLoginRedirect = () => {
+    router.push("/login");
+  };
+
+  return (
+    <>
+      <ul className={styles.commentsList}>
+        {comments.map((comment) => (
+          <li key={comment.id} className={styles.commentItem}>
+            <p className={styles.commentTitle} onClick={() => handleCommenterClick(comment.id)}>{comment.title}</p>
+            <p className={styles.commentText}>{comment.text}</p>
+            <p className={styles.commenter}>{comment.user.username}</p>
+            <p className={styles.commentDate}>
+              Commented on: {new Date(comment.creation_date >= comment.last_update ? comment.creation_date : comment.last_update).toLocaleString()}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {!auction.is_open ? (
+        <p className={styles.closedMessage}>This auction is closed. You can no longer place or modify comments.</p>
+      ) : token ? (
+        showCommentForm ? (
+          <form onSubmit={handleSubmitComment} className={styles.commentForm}>
+            <textarea
+              placeholder="Your comment"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              className={styles.commentInput}
+            />
+            <button type="submit" className={styles.submitCommentButton}>
+              Submit Comment
+            </button>
+          </form>
+        ) : (
+          <button onClick={() => setShowCommentForm(true)} className={styles.commentButton}>
+            Add a Comment
+          </button>
+        )
+      ) : (
+        <>
+        <p className={styles.loginToBidMessage}>You must be logged in to add a comment.</p>
+        <button onClick={handleLoginRedirect} className={styles.loginButton}>
+          Login
+        </button>
+        </>
+      )}
+    </>
+  );
+}
+
+/**
  * Displays a list of bids and handles placing new bids.
  *
  * @param {Object} props
@@ -153,14 +243,8 @@ function BidsList({ bids, auctionId, auction, user }) {
             <p className={styles.bidDate}>
               Placed on: {new Date(bid.creation_date).toLocaleString()}
             </p>
-            <p className={styles.bidder}>
-              Bidder:{" "}
-              <button
-                className={styles.bidderLink}
-                onClick={() => handleBidderClick(bid.id)}
-              >
-                {bid.bidder_name}
-              </button>
+            <p className={styles.bidder} onClick={() => handleBidderClick(bid.id)}>
+              Bidder:{bid.bidder_name.username}
             </p>
           </li>
         ))}
@@ -188,7 +272,12 @@ function BidsList({ bids, auctionId, auction, user }) {
           </button>
         )
       ) : (
+        <>
         <p className={styles.loginToBidMessage}>You must be logged in to place a bid.</p>
+        <button onClick={handleLoginRedirect} className={styles.loginButton}>
+          Login
+        </button>
+        </>
       )}
     </>
   );
