@@ -106,7 +106,7 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
       <RatingForm auctionId={auctionId} user={user}/>
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
-      <ComentsList comments={comments} auctionId={auctionId} auction={auction} />
+      <ComentsList comments={comments} auctionId={auctionId} auction={auction} user={user}/>
       <p className={styles.auctionStatus}>Auction Status: {auction.is_open ? "Open" : "Closed"}</p>
     </div>
   );
@@ -122,9 +122,10 @@ export function AuctionDetails({ auctionId }) {
  * @param {Array} props.comments - List of comments for the auction.
  * @param {string} props.auctionId - ID of the auction to place comments for.
  * @param {Object} props.auction - Auction object containing auction details.
+ * @param {Object} props.user - User object containing user details.
  * 
  */
-function ComentsList({ comments, auctionId, auction }) {
+function ComentsList({ comments, auctionId, auction, user }) {
   const [showCommentForm, setShowCommentForm] = useState(false);
   const [commentTitle, setCommentTitle] = useState("");
   const [commentText, setCommentText] = useState("");
