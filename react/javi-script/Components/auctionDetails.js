@@ -126,6 +126,7 @@ export function AuctionDetails({ auctionId }) {
  */
 function ComentsList({ comments, auctionId, auction }) {
   const [showCommentForm, setShowCommentForm] = useState(false);
+  const [commentTitle, setCommentTitle] = useState("");
   const [commentText, setCommentText] = useState("");
   const router = useRouter();
 
@@ -139,7 +140,7 @@ function ComentsList({ comments, auctionId, auction }) {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({ text: commentText, auction_id: parseInt(auctionId),}),
+      body: JSON.stringify({ text: commentText, auction_id: parseInt(auctionId), title: commentTitle }),
     });
 
     if (!res.ok) {
@@ -148,6 +149,7 @@ function ComentsList({ comments, auctionId, auction }) {
     }
 
     setCommentText("");
+    setCommentTitle("");
     setShowCommentForm(false);
     window.location.reload();
   };
@@ -180,10 +182,17 @@ function ComentsList({ comments, auctionId, auction }) {
       ) : token ? (
         showCommentForm ? (
           <form onSubmit={handleSubmitComment} className={styles.commentForm}>
+            <input
+              type="text"
+              placeholder="Comment title"
+              value={commentTitle}
+              onChange={(e) => setCommentTitle(e.target.value)} 
+              className={styles.commentInput}
+            />
             <textarea
               placeholder="Your comment"
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
+              value={commentText} 
+              onChange={(e) => setCommentText(e.target.value)} 
               className={styles.commentInput}
             />
             <button type="submit" className={styles.submitCommentButton}>
