@@ -142,7 +142,7 @@ function ComentsList({ comments, auctionId, auction }) {
       },
       body: JSON.stringify({ text: commentText,
         title: commentTitle,
-        auction_id: auctionId,
+        auction: auctionId,
         user: user.id,
       }),
     });
