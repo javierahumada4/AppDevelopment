@@ -106,7 +106,8 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
       <RatingForm auctionId={auctionId} user={user}/>
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
-      <ComentsList comments={comments} auctionId={auctionId} />
+      <ComentsList comments={comments} auctionId={auctionId} auction={auction} />
+      <p className={styles.auctionStatus}>Auction Status: {auction.is_open ? "Open" : "Closed"}</p>
     </div>
   );
 }
@@ -117,9 +118,13 @@ export function AuctionDetails({ auctionId }) {
  * The comments are displayed in a list format.
  * If the user is not logged in and clicks on the button to place a bid, they will be redirected to the login page.
  * @component
+ * @param {Object} props
+ * @param {Array} props.comments - List of comments for the auction.
+ * @param {string} props.auctionId - ID of the auction to place comments for.
+ * @param {Object} props.auction - Auction object containing auction details.
  * 
  */
-function ComentsList({ comments, auctionId }) {
+function ComentsList({ comments, auctionId, auction }) {
   const [showCommentForm, setShowCommentForm] = useState(false);
   const [commentText, setCommentText] = useState("");
   const router = useRouter();
