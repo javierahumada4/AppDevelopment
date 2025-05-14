@@ -14,6 +14,7 @@ import Cookies from "js-cookie";
 export function AuctionDetails({ auctionId }) {
   const [auction, setAuction] = useState(null);
   const [bids, setBids] = useState([]);
+  const [comments, setComments] = useState([]);
   const [timeLeft, setTimeLeft] = useState("");
 
   const token = Cookies.get("token");
@@ -80,6 +81,10 @@ export function AuctionDetails({ auctionId }) {
       .then((res) => res.json())
       .then((data) => setBids(data.results));
 
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/?auction_id=${auctionId}`)
+      .then((res) => res.json())
+      .then((data) => setComments(data.results));
+
     const interval = setInterval(() => {
       if (auction?.closing_date) {
         setTimeLeft(calculateTimeLeft(auction.closing_date));
@@ -101,7 +106,7 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
       <RatingForm auctionId={auctionId} user={user}/>
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
-      <ComentsList comments={auction.comments} auctionId={auctionId} />
+      <ComentsList comments={comments} auctionId={auctionId} />
     </div>
   );
 }
@@ -152,6 +157,7 @@ function ComentsList({ comments, auctionId }) {
 
   return (
     <>
+      <h3 className={styles.commentsTitle}>Comments</h3>
       <ul className={styles.commentsList}>
         {comments.map((comment) => (
           <li key={comment.id} className={styles.commentItem}>
