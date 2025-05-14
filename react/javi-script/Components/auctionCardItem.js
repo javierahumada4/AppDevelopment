@@ -9,16 +9,20 @@ import handleRedirect from "@/Components/router";
  * @component
  * @param {Object} props
  * @param {Object} props.auction - The auction object to display.
+ * @param {number} props.visibleSlides - Number of slides visible in the carousel.
  */
-export default function AuctionCardItem({ auction }) {
+export default function AuctionCardItem({ auction, visibleSlides }) {
   const redirect = handleRedirect();
+  const cardWidth = `${100 / visibleSlides}%`;
 
   const handleClick = () => {
     redirect(`/auctions/${auction.id}`);
   };
 
   return (
-    <div className={styles.carouselItem} onClick={handleClick}>
+    <div className={styles.carouselItem} onClick={handleClick}
+      style={{ flex: `0 0 ${cardWidth}`, maxWidth: cardWidth }}
+      >
       <div className={styles.carouselImageContainer}>
         <img
           src={auction.thumbnail}
