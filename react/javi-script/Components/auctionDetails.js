@@ -156,7 +156,7 @@ function ComentsList({ comments, auctionId }) {
           <li key={comment.id} className={styles.commentItem}>
             <p className={styles.commentTitle} onClick={() => handleCommenterClick(comment.id)}>{comment.title}</p>
             <p className={styles.commentText}>{comment.text}</p>
-            <p className={styles.commenter}>{comment.user.username}</p>
+            <p className={styles.commenter}>{comment.user}</p>
             <p className={styles.commentDate}>
               Commented on: {new Date(comment.creation_date >= comment.last_update ? comment.creation_date : comment.last_update).toLocaleString()}
             </p>
@@ -244,7 +244,7 @@ function BidsList({ bids, auctionId, auction, user }) {
               Placed on: {new Date(bid.creation_date).toLocaleString()}
             </p>
             <p className={styles.bidder} onClick={() => handleBidderClick(bid.id)}>
-              Bidder:{bid.bidder_name.username}
+              Bidder:{bid.bidder_name}
             </p>
           </li>
         ))}
