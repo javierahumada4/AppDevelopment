@@ -43,6 +43,7 @@
     cursor: pointer;
     text-align: center;
     transition: transform 0.2s ease-in-out;
+    height: fit-content;
   }
   
   .carouselItem:hover {
