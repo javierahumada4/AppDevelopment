@@ -19,11 +19,13 @@ export default function AuctionCardItem({ auction }) {
 
   return (
     <div className={styles.carouselItem} onClick={handleClick}>
-      <img
-        src={auction.thumbnail}
-        alt={auction.title}
-        className={styles.carouselImage}
-      />
+      <div className={styles.carouselImageContainer}>
+        <img
+          src={auction.thumbnail}
+          alt={auction.title}
+          className={styles.carouselImage}
+        />
+      </div>
       <h3 className={styles.carouselTitle}>{auction.title}</h3>
       <p className={styles.carouselPrice}>${auction.price}</p>
     </div>

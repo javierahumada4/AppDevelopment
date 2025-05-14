@@ -49,10 +49,23 @@
   .carouselItem:hover {
     transform: scale(1.03);
   }
+
+  .carouselImageContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 10px;
+  }
   
   .carouselImage {
     width: 100%;
     border-radius: 10px;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
   }
   
   .carouselTitle {
