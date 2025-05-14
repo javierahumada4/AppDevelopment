@@ -101,6 +101,7 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
       <RatingForm auctionId={auctionId} user={user}/>
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
+      <ComentsList comments={auction.comments} auctionId={auctionId} />
     </div>
   );
 }
