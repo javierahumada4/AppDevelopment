@@ -9,4 +9,4 @@ Page for creating a new auction.*
 Renders the AuctionForm with no auction ID, triggering creation mode.*/
 export default function NewAuctionPage() {
   return <AuctionForm />;
-} 
+}
