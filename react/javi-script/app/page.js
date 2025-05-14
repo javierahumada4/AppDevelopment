@@ -23,7 +23,7 @@ export default function Main() {
 
   useEffect(() => {
     // Watches: query "rolex" auctions
-    fetch("https://jabids-backend-2.onrender.com/api/auctions?search=rolex")
+    fetch("https://jabids-backend-2.onrender.com/api/auctions?category=Watches")
       .then((res) => res.json())
       .then((data) => setWatchAuctions(data.results));
   }, []);
