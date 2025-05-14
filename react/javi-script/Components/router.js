@@ -8,4 +8,4 @@ export default function handleRedirect( )
     return (target) => {
         router.push(target);
     }
-}
+} 
