@@ -140,7 +140,7 @@ function ComentsList({ comments, auctionId, auction }) {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({ text: commentText, auction_id: parseInt(auctionId), title: commentTitle }),
+      body: JSON.stringify({ text: commentText, title: commentTitle }),
     });
 
     if (!res.ok) {
