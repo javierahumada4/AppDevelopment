@@ -3,6 +3,7 @@
     flex-direction: column;
     align-items: center;
     background-color: rgba(60, 60, 60, 1);
+    margin: 5%;
     padding-top: 10%;
     min-height: 100vh;
 }
