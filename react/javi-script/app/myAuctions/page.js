@@ -57,9 +57,9 @@ export default function myAuctions() {
                 }
 
                 const auctionsData = await auctionsResponse.json();
-                setAuctions(auctionsData);
+                setAuctions(auctionsData.results);
 
-                console.log(auctionsData)
+                console.log(auctionsData.results)
             } catch (error) {
                 console.error("Error obteniendo datos:", error);
                 router.push("/login_page");
