@@ -259,6 +259,10 @@ function BidsList({ bids, auctionId, auction, user }) {
   };
   const token = Cookies.get("token");
 
+  const handleLoginRedirect = () => {
+    router.push("/login");
+  };
+
   return (
     <>
       <ul className={styles.bidsList}>
