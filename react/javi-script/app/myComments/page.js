@@ -74,7 +74,7 @@ export default function myComments() {
             <div className={styles.commentsList}>
                 <h2>Mis Comentarios</h2>
                 {comments.length === 0 ? (
-                    <p>No tienes pujas activas.</p>
+                    <p>No has publicado ningún comentario.</p>
                 ) : (
                     comments.map((comment) => (
                         <div key={comment.id} className={styles.commentCard}>
