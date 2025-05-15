@@ -79,10 +79,9 @@ export default function myBids() {
                     bids.map((bid) => (
                         <div key={bid.id} className={styles.bidCard}>
                             <h3>Subasta {bid.id}</h3>
-                            <p>{comment.text}</p>
-                            <p><strong>Fecha de creación:</strong> {comment.creation_date}</p>
-                            <p><strong>Fecha de última edición:</strong> {comment.last_update}</p>
-                            <button className={styles.detailsButton}  onClick={() => router.push(`/auctions/${comment.auction}`)}>
+                            <p><strong>Importe:</strong> ${bid.price}</p>
+                            <p><strong>Fecha de creación:</strong> {bid.creation_date}</p>
+                            <button className={styles.detailsButton}  onClick={() => router.push(`/auctions/${bid.auction_id}`)}>
                                 Ver Subasta
                             </button>
                         </div>
