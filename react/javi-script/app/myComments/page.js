@@ -2,9 +2,9 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
-import styles from "../myBids/page.module.css";
+import styles from "../myComments/page.module.css";
 
-export default function myBids() {
+export default function myComments() {
 
     const token = Cookies.get("token");
     const router = useRouter();
@@ -57,7 +57,7 @@ export default function myBids() {
                 }
 
                 const commentsData = await commentsResponse.json();
-                setBids(commentsData.results);
+                setComments(commentsData.results);
 
                 console.log(commentsData.results)
             } catch (error) {
