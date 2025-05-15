@@ -77,7 +77,7 @@ export default function myComments() {
                     <p>No has publicado ningún comentario.</p>
                 ) : (
                     comments.map((comment) => (
-                        <div key={comment.id} className={styles.commentCard}>
+                        <div key={comment.id} className={styles.commentsCard}>
                             <h3>{comment.title}</h3>
                             <p>{comment.text}</p>
                             <p><strong>Fecha de creación:</strong> {comment.creation_date}</p>

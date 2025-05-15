@@ -77,7 +77,7 @@ export default function myRatings() {
                     <p>No has publicado ninguna valoración.</p>
                 ) : (
                     ratings.map((rating) => (
-                        <div key={rating.id} className={styles.ratingCard}>
+                        <div key={rating.id} className={styles.ratingsCard}>
                             <h3>Valoración {rating.id}</h3>
                             <p><strong>Valor:</strong> {rating.value}</p>
                             <button className={styles.detailsButton}  onClick={() => router.push(`/auctions/${rating.auction}`)}>

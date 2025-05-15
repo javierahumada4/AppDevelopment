@@ -77,7 +77,7 @@ export default function myBids() {
                     <p>No tienes pujas activas.</p>
                 ) : (
                     bids.map((bid) => (
-                        <div key={bid.id} className={styles.bidCard}>
+                        <div key={bid.id} className={styles.bidsCard}>
                             <h3>Subasta {bid.id}</h3>
                             <p><strong>Importe:</strong> ${bid.price}</p>
                             <p><strong>Fecha de creación:</strong> {bid.creation_date}</p>
