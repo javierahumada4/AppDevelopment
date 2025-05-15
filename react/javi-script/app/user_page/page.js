@@ -115,6 +115,13 @@ export default function User() {
                                 )}
                             <button className={styles.logoutButton} onClick={handleLogout}>Cerrar Sesión</button>
                         </div>
+
+                        <div className={styles.navigationButtons}>
+                            <button onClick={() => router.push("/myAuctions")} className={styles.navButton}>Mis Subastas</button>
+                            <button onClick={() => router.push("/myBids")} className={styles.navButton}>Mis Pujas</button>
+                            <button onClick={() => router.push("/myRatings")} className={styles.navButton}>Mis Valoraciones</button>
+                            <button onClick={() => router.push("/myComments")} className={styles.navButton}>Mis Comentarios</button>
+                        </div>
                     </div>
                 ) : (
                     <p className={styles.errorText}>No se encontraron datos de usuario.</p>

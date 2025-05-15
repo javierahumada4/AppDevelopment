@@ -108,6 +108,7 @@ function TopNav() {
           ) : (
           <User token={token}/>
           )}
+          
 
           <SearchBar />
       </nav>

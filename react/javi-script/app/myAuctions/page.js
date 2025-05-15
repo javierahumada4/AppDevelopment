@@ -10,6 +10,7 @@ export default function User() {
     const router = useRouter();
 
     const [user, setUser] = useState(null);
+    const [auctions, setAuctions] = useState([]);
 
     useEffect(() => {
         if (!token) {
@@ -48,8 +49,6 @@ export default function User() {
     if (!user) {
         return null;
     }
-
-    const [auctions, setAuctions] = useState([]);
 
     useEffect(() => {
         const fetchUserAuctions = async () => {

@@ -62,5 +62,27 @@
     background-color: rgba(90, 90, 90, 1);
 }
 
+.navigationButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
 
+.navButton {
+    font-size: 1rem;
+    background-color: rgba(70, 70, 70, 1);
+    color: rgba(220, 165, 40, 1);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 150px;
+}
+
+.navButton:hover {
+    background-color: rgba(90, 90, 90, 1);
+}
 
