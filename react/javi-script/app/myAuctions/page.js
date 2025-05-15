@@ -42,7 +42,7 @@ export default function myAuctions() {
                 console.log(userData)
 
                 const auctionsResponse = await fetch(
-                    `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${userData.id}`,
+                    `https://jabids-backend-2.onrender.com/api/auctions/user/auctions/?user_id=${userData.id}`,
                     {
                         method: "GET",
                         headers: {
@@ -53,7 +53,7 @@ export default function myAuctions() {
                 );
 
                 if (!auctionsResponse.ok) {
-                    throw new Error("Error al obtener las subastas");
+                    throw new Error(`Error al obtener las subastas: ${auctionsResponse}`);
                 }
 
                 const auctionsData = await auctionsResponse.json();
