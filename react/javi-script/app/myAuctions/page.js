@@ -80,14 +80,14 @@ export default function myAuctions() {
                         <div key={auction.id} className={styles.auctionCard}>
                             <h3>{auction.title}</h3>
                             <p>{auction.description}</p>
-                            <p><strong>Categoría:</strong> ${auction.category}</p>
-                            <p><strong>Marca:</strong> ${auction.brand}</p>
+                            <p><strong>Categoría:</strong> {auction.category}</p>
+                            <p><strong>Marca:</strong> {auction.brand}</p>
                             <p><strong>Precio inicial:</strong> ${auction.starting_price}</p>
                             <p><strong>Precio actual:</strong> ${auction.price}</p>
-                            <p><strong>Valoración:</strong> ${auction.rating}</p>
-                            <p><strong>Stock:</strong> ${auction.stock}</p>
-                            <p><strong>Fecha de creación:</strong> ${auction.creation_date}</p>
-                            <p><strong>Fecha de cierre:</strong> ${auction.closing_date}</p>
+                            <p><strong>Valoración:</strong> {auction.rating}</p>
+                            <p><strong>Stock:</strong> {auction.stock}</p>
+                            <p><strong>Fecha de creación:</strong> {auction.creation_date}</p>
+                            <p><strong>Fecha de cierre:</strong> {auction.closing_date}</p>
                             <p><strong>¿Abierta?:</strong> {auction.is_open ? "Sí" : "No"}</p>
                             <button className={styles.detailsButton}  onClick={() => router.push(`/auctions/${auction.id}`)}>
                                 Ver Detalles
