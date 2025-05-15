@@ -49,7 +49,7 @@ export default function myAuctions() {
     useEffect(() => {
         const fetchUserAuctions = async () => {
             try {
-                const response = await fetch("https://jabids-backend-2.onrender.com/api/user/auctions/", {
+                const response = await fetch(`https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${user.id}`, {
                     method: "GET",
                     headers: {
                         "Authorization": `Bearer ${token}`,

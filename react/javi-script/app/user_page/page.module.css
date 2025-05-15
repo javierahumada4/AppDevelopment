@@ -68,6 +68,8 @@
     gap: 1rem;
     margin-top: 2rem;
     justify-content: center;
+    align-items: center;
+    margin-bottom: 5%;
 }
 
 .navButton {
