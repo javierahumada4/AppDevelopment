@@ -40,11 +40,11 @@ export default function myAuctions() {
             const userData = await userResponse.json();
             setUser(userData);
 
-            console.log(userData)
+            console.log(user)
 
             // Obtener subastas solo si tenemos el usuario
             const auctionsResponse = await fetch(
-            `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${userData.id}`,
+            `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${user.id}`,
             {
                 method: "GET",
                 headers: {
@@ -68,30 +68,6 @@ export default function myAuctions() {
 
         fetchData();
     }, [token, router]);
-
-    useEffect(() => {
-        const fetchUserAuctions = async () => {
-            try {
-                const response = await fetch(`https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${user.id}`, {
-                    method: "GET",
-                    headers: {
-                        "Authorization": `Bearer ${token}`,
-                        "Content-Type": "application/json",
-                    },
-                });
-
-                if (!response.ok) {
-                    throw new Error("Error al obtener las subastas");
-                }
-
-                const data = await response.json();
-                setAuctions(data);
-            } catch (error) {
-                console.error("Error obteniendo subastas:", error);
-            }
-        };
-        fetchUserAuctions();
-    }, [user, token]);
 
     return (
         <main className={styles.myAuctionsMain}>
