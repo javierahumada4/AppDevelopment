@@ -23,7 +23,6 @@ export function AuctionDetails({ auctionId }) {
 
   useEffect(() => {
     if (!token) {
-        router.push("/login_page");
         return;
     }
 
