@@ -103,7 +103,11 @@ export function AuctionDetails({ auctionId }) {
       <p className={styles.productPrice}>Price: ${auction.price}</p>
       <p className={styles.timer}>Time left: {timeLeft}</p>
       <p className={styles.productRating}>Rating: {auction.rating.toFixed(2)}</p>
-      <RatingForm auctionId={auctionId} user={user}/>
+      {auction.is_open && user ? (
+        <RatingForm auctionId={auctionId} user={user} />
+      ) : (
+        <p className={styles.closedMessage}>You must be logged in and the auction must be open to rate.</p>
+      )}
       <BidsList bids={bids} auctionId={auctionId} auction={auction} user={user}/>
       <ComentsList comments={comments} auctionId={auctionId} auction={auction} user={user}/>
       <p className={styles.auctionStatus}>Auction Status: {auction.is_open ? "Open" : "Closed"}</p>
