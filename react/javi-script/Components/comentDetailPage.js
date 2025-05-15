@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import styles from "./comentDetailPage.module.css";
@@ -10,7 +10,8 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     const [comment, setComment] = useState(null);
     const [currentUser, setCurrentUser] = useState("");
     const [isEditing, setIsEditing] = useState(false);
-    const [commentText, setNewContent] = useState("");
+    const [commentTitle, setCommentTitle] = useState("");
+    const [commentText, setCommentText] = useState("");
     const [deleteStage, setDeleteStage] = useState(false);
     const [confirmButtons, setConfirmButtons] = useState([]);
     const N = 4;
@@ -18,19 +19,23 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     useEffect(() => {
         const token = Cookies.get("token");
     
-        fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
+        fetch("http://127.0.0.1:8000//api/users/profile", {
         headers: { Authorization: `Bearer ${token}` },
         })
         .then((res) => res.json())
-        .then((user) => setCurrentUser(user.username));
+        .then((user) => setCurrentUser(user.id));
     
         fetch(
-        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`
+        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
+        {
+            headers: { Authorization: `Bearer ${token}` },
+        }
         )
         .then((res) => res.json())
         .then((data) => {
             setComment(data);
-            setNewContent(data.content);
+            setCommentText(data.text);
+            setCommentTitle(data.title);
         });
     }, [commentId]);
 
@@ -38,14 +43,14 @@ export default function ComentDetailPage({ auctionId, commentId }) {
         e.preventDefault();
     
         const res = await fetch(
-        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
+        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
         {
             method: "PUT",
             headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${Cookies.get("token")}`,
             },
-            body: JSON.stringify({ text: commentText }),
+            body: JSON.stringify({ text: commentText, title: commentTitle, auction: auctionId, user: currentUser }),
         }
         );
     
@@ -55,22 +60,7 @@ export default function ComentDetailPage({ auctionId, commentId }) {
         setIsEditing(false);
         }
     }
-    const handleDelete = async () => {
-        const res = await fetch(
-        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
-        {
-            method: "DELETE",
-            headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${Cookies.get("token")}`,
-            },
-        }
-        );
-    
-        if (res.ok) {
-        router.push(`/auctions/${auctionId}`);
-        }
-    };
+
     const startDeleteConfirmation = () => {
         setDeleteStage(true);
         const btns = Array.from({ length: N }, (_, i) => ({
@@ -85,7 +75,7 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     };
     const handleFinalDelete = async () => {
         const res = await fetch(
-        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
+        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
         {
             method: "DELETE",
             headers: { Authorization: `Bearer ${Cookies.get("token")}` },
@@ -110,30 +100,49 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     return (
         <div className={styles.container}>
             <h1 className={styles.title}>Comment Details</h1>
-            {comment && (
+            {comment? (
                 <div className={styles.commentDetails}>
                     <p><strong>Comment ID:</strong> {comment.id}</p>
+                    <p><strong>Comment Title:</strong> {comment.title}</p>
                     <p><strong>Content:</strong> {comment.text}</p>
-                    <p><strong>Created At:</strong> {new Date(comment.creation_date).toLocaleString()}</p>
-                    <p><strong>Updated At:</strong> {new Date(comment.last_updated).toLocaleString()}</p>
-                    <p><strong>Creator:</strong> {comment.user.username}</p>
+                    <p><strong>Created At:</strong> {comment.creation_date}</p>
+                    <p><strong>Last Updated:</strong> {comment.last_update}</p>
+                    <p><strong>Creator:</strong> {comment.user}</p>
                 </div>
+            ):(
+                <p className={styles.loading}>Loading comment details...</p>
             )}
-            {currentUser === comment?.creator.username ? (
+            {comment || currentUser === comment?.creator.id ? (
                 <>
-                    {isEditing ? (
+                    {isEditing && (
                         <form onSubmit={handleEditSubmit} className={styles.editForm}>
+                            <label htmlFor="commentTitle" className={styles.commentTitleLabel}>New comment Title</label>
+                            <input
+                                type="text"
+                                id="commentTitle"
+                                className={styles.commentTitle}
+                                value={commentTitle}
+                                onChange={(e) => setCommentTitle(e.target.value)}
+                                placeholder="Comment Title" 
+                                required
+                            />
+                            <label htmlFor="commentText" className={styles.commentTextLabel}>New comment Text</label>
                             <textarea
+                                id="commentText"
+                                rows="4"
+                                className={styles.commentText} 
                                 value={commentText}
-                                onChange={(e) => setNewContent(e.target.value)}
+                                onChange={(e) => setCommentText(e.target.value)}
+                                placeholder="Comment Text"
                                 required
                             />
                             <button type="submit" className={styles.saveButton}>Save</button>
                         </form>
-                    ) : (
+                    )}
+                    {!deleteStage && !isEditing && (
                         <>
-                            <button onClick={() => setIsEditing(true)} className={styles.editButton}>Edit</button>
-                            <button onClick={startDeleteConfirmation} className={styles.deleteButton}>Delete</button>
+                            <button className={styles.editButton} onClick={() => setIsEditing(true)}>Edit</button>
+                            <button className={styles.deleteButton} onClick={startDeleteConfirmation}>Delete</button>
                         </>
                     )}
                 </>
@@ -152,11 +161,13 @@ export default function ComentDetailPage({ auctionId, commentId }) {
                             </button>
                         ))}
                     </div>
-                    <button onClick={handleFinalDelete} className={styles.finalDeleteButton}>Final Delete</button>
+                    {confirmButtons.length === 0 && (
+                        <button onClick={handleFinalDelete} className={styles.finalDeleteButton}>Final Delete</button>
+                    )}
                     <button onClick={handleCancelDelete} className={styles.cancelButton}>Cancel</button>
                 </>
             )}
-            {!deleteStage && (
+            {!deleteStage && !isEditing && (
                 <>
                     <button onClick={handleBack} className={styles.backButton}>Back</button>
                     {!Cookies.get("token") ? (

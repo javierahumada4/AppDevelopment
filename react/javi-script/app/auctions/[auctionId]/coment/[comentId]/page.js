@@ -1,4 +1,7 @@
+'use client';
 import ComentDetailPage from "@/Components/comentDetailPage";
+import { useParams } from "next/navigation";
+import styles from "./page.module.css";
 
 /**
  * Renders the detail page for a specific bid inside a specific auction.
@@ -9,8 +12,14 @@ import ComentDetailPage from "@/Components/comentDetailPage";
  * @param {string} props.params.bidId - Bid ID from the URL.
  * @returns {JSX.Element}
  */
-export default function Page({ params }) {
-  const { auctionId, bidId } = params;
+export default function Page() {
+  const { auctionId, comentId } = useParams(); // Get auction ID and comment ID from URL
 
-  return <ComentDetailPage auctionId={auctionId} bidId={bidId} />;
+  return (
+    <main className={styles.detailMain}>
+      <div className={styles.detailContainer}>
+        <ComentDetailPage auctionId={auctionId} commentId={comentId} />
+      </div>
+    </main>
+  );
 }

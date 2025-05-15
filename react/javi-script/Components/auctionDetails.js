@@ -29,7 +29,7 @@ export function AuctionDetails({ auctionId }) {
     const getUser = async () => {
         console.log("Token almacenado:", Cookies.get("token"));
         try {
-            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
+            const response = await fetch("http://127.0.0.1:8000//api/users/profile/", {
                 method: "GET",
                 headers: {
                     "Authorization": `Bearer ${token}`,
@@ -69,18 +69,18 @@ export function AuctionDetails({ auctionId }) {
   };
 
   useEffect(() => {
-    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}`)
+    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}`)
       .then((res) => res.json())
       .then((data) => {
         setAuction(data);
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
-    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/?auction_id=${auctionId}`)
+    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/bids/?auction_id=${auctionId}`)
       .then((res) => res.json())
       .then((data) => setBids(data.results));
 
-    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/?auction_id=${auctionId}`)
+    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/comments/?auction_id=${auctionId}`)
       .then((res) => res.json())
       .then((data) => setComments(data.results));
 
@@ -138,7 +138,7 @@ function ComentsList({ comments, auctionId, auction, user }) {
     e.preventDefault();
 
     const token = Cookies.get("token");
-    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/`, {
+    const res = await fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/comments/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -163,7 +163,7 @@ function ComentsList({ comments, auctionId, auction, user }) {
   };
 
   const handleCommenterClick = (commentId) => {
-    router.push(`/auctions/${auctionId}/comments/${commentId}`);
+    router.push(`/auctions/${auctionId}/coment/${commentId}`);
   };
   const token = Cookies.get("token");
   const handleLoginRedirect = () => {
@@ -178,7 +178,7 @@ function ComentsList({ comments, auctionId, auction, user }) {
           <li key={comment.id} className={styles.commentItem}>
             <p className={styles.commentTitle} onClick={() => handleCommenterClick(comment.id)}>{comment.title}</p>
             <p className={styles.commentText}>{comment.text}</p>
-            <p className={styles.commenter}>{comment.user}</p>
+            <p className={styles.commenter}>Bidder id:{comment.user}</p>
             <p className={styles.commentDate}>
               Commented on: {new Date(comment.creation_date >= comment.last_update ? comment.creation_date : comment.last_update).toLocaleString()}
             </p>
@@ -239,7 +239,7 @@ function BidsList({ bids, auctionId, auction, user }) {
   const handleSubmitBid = async (e) => {
     e.preventDefault();
     
-    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
+    const res = await fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/bids/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -268,16 +268,19 @@ function BidsList({ bids, auctionId, auction, user }) {
   };
 
   return (
+    
     <>
+      {console.log(bids[0])};
+
       <ul className={styles.bidsList}>
         {bids.map((bid) => (
           <li key={bid.id} className={styles.bidItem}>
-            <p className={styles.bidAmount}>Bid: ${bid.price}</p>
+            <p className={styles.bidAmount} onClick={() => handleBidderClick(bid.id)}>Bid: ${bid.price}</p>
             <p className={styles.bidDate}>
               Placed on: {new Date(bid.creation_date).toLocaleString()}
             </p>
-            <p className={styles.bidder} onClick={() => handleBidderClick(bid.id)}>
-              Bidder:{bid.bidder_name}
+            <p className={styles.bidder}>
+              Bidder id :{bid.bidder_name}
             </p>
           </li>
         ))}
@@ -326,7 +329,7 @@ function RatingForm({ auctionId, user }) {
     if (!token) return;
 
     const response = await fetch(
-      `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/ratings/`,
+      `http://127.0.0.1:8000//api/auctions/${auctionId}/ratings/`,
       {
         method: "POST",
         headers: {

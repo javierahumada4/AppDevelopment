@@ -1,4 +1,5 @@
 import BidDetailPage from "@/Components/bidDetailPage";
+import styles from "./page.module.css";
 
 /**
  * Renders the detail page for a specific bid inside a specific auction.
@@ -12,5 +13,11 @@ import BidDetailPage from "@/Components/bidDetailPage";
 export default function Page({ params }) {
   const { auctionId, bidId } = params;
 
-  return <BidDetailPage auctionId={auctionId} bidId={bidId} />;
+  return (
+    <main className={styles.detailMain}>
+      <div className={styles.detailContainer}>
+        <BidDetailPage auctionId={auctionId} bidId={bidId} />
+      </div>
+    </main>
+  );
 }
