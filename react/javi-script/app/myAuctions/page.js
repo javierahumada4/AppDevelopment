@@ -14,56 +14,54 @@ export default function myAuctions() {
 
     useEffect(() => {
         if (!token) {
-        router.push("/login_page");
-        return;
+            router.push("/login_page");
+            return;
         }
 
         const fetchData = async () => {
-        try {
-            // Obtener datos del usuario
-            const userResponse = await fetch(
-            "https://jabids-backend-2.onrender.com/api/users/profile/",
-            {
-                method: "GET",
-                headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-                },
+            try {
+                const userResponse = await fetch(
+                    "https://jabids-backend-2.onrender.com/api/users/profile/",
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+
+                if (!userResponse.ok) {
+                    router.push("/login_page");
+                    return;
+                }
+
+                const userData = await userResponse.json();
+                setUser(userData);
+
+                console.log(userData)
+
+                const auctionsResponse = await fetch(
+                    `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${userData.id}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                        },
+                    }
+                );
+
+                if (!auctionsResponse.ok) {
+                    throw new Error("Error al obtener las subastas");
+                }
+
+                const auctionsData = await auctionsResponse.json();
+                setAuctions(auctionsData);
+            } catch (error) {
+                console.error("Error obteniendo datos:", error);
+                router.push("/login_page");
             }
-            );
-
-            if (!userResponse.ok) {
-            router.push("/login_page");
-            return;
-            }
-
-            const userData = await userResponse.json();
-            setUser(userData);
-
-            console.log(userData)
-
-            // Obtener subastas solo si tenemos el usuario
-            const auctionsResponse = await fetch(
-            `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${userData.id}`,
-            {
-                method: "GET",
-                headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-                },
-            }
-            );
-
-            if (!auctionsResponse.ok) {
-            throw new Error("Error al obtener las subastas");
-            }
-
-            const auctionsData = await auctionsResponse.json();
-            setAuctions(auctionsData);
-        } catch (error) {
-            console.error("Error obteniendo datos:", error);
-            router.push("/login_page");
-        }
         };
 
         fetchData();
