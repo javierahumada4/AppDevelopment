@@ -42,7 +42,7 @@ export default function myComments() {
                 console.log(userData)
 
                 const commentsResponse = await fetch(
-                    `https://jabids-backend-2.onrender.com/api/auctions/user/comments/?user_id=${userData.id}`,
+                    `https://jabids-backend-2.onrender.com/api/auctions/user/coments/?user_id=${userData.id}`,
                     {
                         method: "GET",
                         headers: {
