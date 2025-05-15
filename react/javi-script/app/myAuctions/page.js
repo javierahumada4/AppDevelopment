@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import styles from "../myAuctions/page.module.css";
 
-export default function User() {
+export default function myAuctions() {
 
     const token = Cookies.get("token");
     const router = useRouter();
@@ -45,10 +45,6 @@ export default function User() {
 
         getUser();
     }, [token, router]);
-
-    if (!user) {
-        return null;
-    }
 
     useEffect(() => {
         const fetchUserAuctions = async () => {
