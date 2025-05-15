@@ -40,6 +40,8 @@ export default function myAuctions() {
             const userData = await userResponse.json();
             setUser(userData);
 
+            console.log(userData)
+
             // Obtener subastas solo si tenemos el usuario
             const auctionsResponse = await fetch(
             `https://jabids-backend-2.onrender.com/api/user/auctions/?user_id=${userData.id}`,
