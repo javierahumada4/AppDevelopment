@@ -29,7 +29,7 @@ export function AuctionDetails({ auctionId }) {
     const getUser = async () => {
         console.log("Token almacenado:", Cookies.get("token"));
         try {
-            const response = await fetch("http://127.0.0.1:8000//api/users/profile/", {
+            const response = await fetch("https://jabids-backend-2.onrender.com/api/users/profile/", {
                 method: "GET",
                 headers: {
                     "Authorization": `Bearer ${token}`,
@@ -69,18 +69,18 @@ export function AuctionDetails({ auctionId }) {
   };
 
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}`)
       .then((res) => res.json())
       .then((data) => {
         setAuction(data);
         setTimeLeft(calculateTimeLeft(data.closing_date));
       });
 
-    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/bids/?auction_id=${auctionId}`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/?auction_id=${auctionId}`)
       .then((res) => res.json())
       .then((data) => setBids(data.results));
 
-    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/comments/?auction_id=${auctionId}`)
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/?auction_id=${auctionId}`)
       .then((res) => res.json())
       .then((data) => setComments(data.results));
 
@@ -138,7 +138,7 @@ function ComentsList({ comments, auctionId, auction, user }) {
     e.preventDefault();
 
     const token = Cookies.get("token");
-    const res = await fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/comments/`, {
+    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -239,7 +239,7 @@ function BidsList({ bids, auctionId, auction, user }) {
   const handleSubmitBid = async (e) => {
     e.preventDefault();
     
-    const res = await fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/bids/`, {
+    const res = await fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -329,7 +329,7 @@ function RatingForm({ auctionId, user }) {
     if (!token) return;
 
     const response = await fetch(
-      `http://127.0.0.1:8000//api/auctions/${auctionId}/ratings/`,
+      `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/ratings/`,
       {
         method: "POST",
         headers: {

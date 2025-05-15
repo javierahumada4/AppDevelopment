@@ -19,13 +19,13 @@ export default function BidDetailPage({ auctionId, bidId }) {
   useEffect(() => {
     const token = Cookies.get("token");
 
-    fetch("http://127.0.0.1:8000//api/users/profile", {
+    fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
       .then((user) => setCurrentUser(user.id));
 
-    fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/bids/${bidId}/`, {
+    fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${bidId}/`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -33,7 +33,7 @@ export default function BidDetailPage({ auctionId, bidId }) {
         setBid(data);
         setNewPrice(data.price);
 
-        return fetch(`http://127.0.0.1:8000//api/auctions/${auctionId}/`);
+        return fetch(`https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/`);
       })
       .then((res) => res.json())
       .then((auctionData) => setIsAuctionOpen(auctionData.is_open));
@@ -42,7 +42,7 @@ export default function BidDetailPage({ auctionId, bidId }) {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     const res = await fetch(
-      `http://127.0.0.1:8000//api/auctions/${auctionId}/bids/${bidId}/`,
+      `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${bidId}/`,
       {
         method: "PUT",
         headers: {
@@ -75,7 +75,7 @@ export default function BidDetailPage({ auctionId, bidId }) {
 
   const handleFinalDelete = async () => {
     const res = await fetch(
-      `http://127.0.0.1:8000//api/auctions/${auctionId}/bids/${bidId}/`,
+      `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/bids/${bidId}/`,
       {
         method: "DELETE",
         headers: { Authorization: `Bearer ${Cookies.get("token")}` },

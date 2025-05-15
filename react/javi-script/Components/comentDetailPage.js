@@ -19,14 +19,14 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     useEffect(() => {
         const token = Cookies.get("token");
     
-        fetch("http://127.0.0.1:8000//api/users/profile", {
+        fetch("https://jabids-backend-2.onrender.com/api/users/profile", {
         headers: { Authorization: `Bearer ${token}` },
         })
         .then((res) => res.json())
         .then((user) => setCurrentUser(user.id));
     
         fetch(
-        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
+        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
         {
             headers: { Authorization: `Bearer ${token}` },
         }
@@ -43,7 +43,7 @@ export default function ComentDetailPage({ auctionId, commentId }) {
         e.preventDefault();
     
         const res = await fetch(
-        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
+        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
         {
             method: "PUT",
             headers: {
@@ -75,7 +75,7 @@ export default function ComentDetailPage({ auctionId, commentId }) {
     };
     const handleFinalDelete = async () => {
         const res = await fetch(
-        `http://127.0.0.1:8000//api/auctions/${auctionId}/comments/${commentId}/`,
+        `https://jabids-backend-2.onrender.com/api/auctions/${auctionId}/comments/${commentId}/`,
         {
             method: "DELETE",
             headers: { Authorization: `Bearer ${Cookies.get("token")}` },
