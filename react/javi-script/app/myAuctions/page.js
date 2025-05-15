@@ -40,7 +40,7 @@ export default function myAuctions() {
             const userData = await userResponse.json();
             setUser(userData);
 
-            console.log(user)
+            console.log(userData)
 
             // Obtener subastas solo si tenemos el usuario
             const auctionsResponse = await fetch(
